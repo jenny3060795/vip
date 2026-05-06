@@ -1,0 +1,3673 @@
+<!DOCTYPE html>
+<!-- saved from url=(0103)file:///C:/Users/hungjammy/Documents/Codex/2026-05-04/files-mentioned-by-the-user-qq/vip-interface.html -->
+<html lang="zh-Hant"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIP 特權</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060814;
+      --surface: #11193a;
+      --surface-2: #172456;
+      --surface-3: #223574;
+      --line: rgba(161, 197, 255, 0.22);
+      --line-strong: rgba(116, 214, 255, 0.46);
+      --text: #eef6ff;
+      --muted: #a9bfdf;
+      --gold: #ffd45c;
+      --gold-2: #9f6617;
+      --cyan: #54dcff;
+      --green: #7ef2a1;
+      --orange: #ffad57;
+      --danger: #ff6f7d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      overflow: hidden;
+      font-family: "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(92, 225, 255, 0.18), transparent 28%),
+        radial-gradient(circle at 80% 0%, rgba(255, 206, 92, 0.13), transparent 26%),
+        linear-gradient(145deg, #050713 0%, #10183c 45%, #04050c 100%);
+      letter-spacing: 0;
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1280px, calc(100vw - 28px), calc((100vh - 28px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      height: auto;
+      max-height: calc(100vh - 28px);
+      display: grid;
+      grid-template-columns: 156px 1fr;
+      overflow: hidden;
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 211, 255, 0.28);
+      background:
+        linear-gradient(135deg, rgba(23, 36, 86, 0.94), rgba(22, 21, 66, 0.94)),
+        var(--surface);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.62);
+    }
+
+    .app::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 100%);
+      pointer-events: none;
+    }
+
+    .side {
+      position: relative;
+      z-index: 1;
+      padding: 18px 10px;
+      background:
+        linear-gradient(180deg, rgba(15, 32, 79, 0.96), rgba(6, 11, 31, 0.96)),
+        #0e1a40;
+      border-right: 1px solid rgba(116, 214, 255, 0.22);
+    }
+
+    .side-button {
+      width: 100%;
+      min-height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      text-align: left;
+      background: rgba(46, 82, 160, 0.38);
+      border: 1px solid rgba(148, 188, 255, 0.16);
+      color: #d9e7ff;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .side-button:hover,
+    .side-button.active {
+      transform: translateX(3px);
+      background: linear-gradient(135deg, rgba(38, 174, 230, 0.82), rgba(31, 86, 181, 0.9));
+      border-color: rgba(122, 229, 255, 0.7);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    .side-button strong {
+      font-size: 17px;
+      font-weight: 1000;
+    }
+
+    .side-button span {
+      width: fit-content;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      color: #d9fbff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .main {
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px 12px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0,0,0,0));
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title h1 {
+      margin: 0;
+      color: var(--gold);
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 1000;
+      text-shadow: 0 3px 16px rgba(255, 201, 70, 0.18);
+    }
+
+    .title p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .close {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(#ff8791, #b92739);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 1000;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .content {
+      flex: 1;
+      min-height: 0;
+      padding: 0 24px 22px;
+      overflow: auto;
+    }
+
+    .content .settlement-timer {
+      margin: 14px auto 0;
+    }
+
+    .view {
+      display: none;
+      height: 100%;
+      animation: in 220ms ease-out both;
+    }
+
+    .view.active { display: block; }
+
+    .vip-state-view.active {
+      display: grid;
+      place-items: center;
+    }
+
+    @keyframes in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .vip-status {
+      width: min(100%, 920px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: auto;
+      margin: 0 auto;
+      padding: 20px 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(122, 229, 255, 0.2);
+      background:
+        linear-gradient(90deg, rgba(59, 157, 255, 0.18), rgba(146, 70, 255, 0.24), rgba(59, 157, 255, 0.14)),
+        rgba(7, 13, 35, 0.62);
+      box-shadow: inset 0 0 32px rgba(84, 220, 255, 0.06), 0 14px 30px rgba(0,0,0,0.22);
+      color: var(--text);
+    }
+
+    .vip-state-top {
+      display: grid;
+      grid-template-columns: 150px 1fr 150px;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 2px;
+    }
+
+    .vip-card {
+      height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      place-items: center;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 212, 92, 0.75);
+      color: #fff0b6;
+      font-size: 26px;
+      font-weight: 1000;
+      font-style: italic;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255,255,255,0.26), transparent 28%),
+        linear-gradient(135deg, #31415f, #11172f);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.32), inset 0 0 0 1px rgba(255,255,255,0.1);
+      text-shadow: 0 3px 0 #7a4b1a, 0 0 8px #000;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      text-align: center;
+    }
+
+    .vip-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.34), 0 0 18px rgba(255, 212, 92, 0.18), inset 0 0 0 1px rgba(255,255,255,0.1);
+    }
+
+    .vip-card.next {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255,255,255,0.3), transparent 28%),
+        linear-gradient(135deg, #f5c949, #8d5c14);
+    }
+
+    .vip-card b {
+      font-size: 54px;
+      line-height: 0.8;
+      margin-left: 0;
+    }
+
+    .vip-card .vip-card-label {
+      display: block;
+      line-height: 1;
+    }
+
+    .vip-arrows {
+      color: var(--cyan);
+      font-size: 48px;
+      font-weight: 1000;
+      text-align: center;
+      letter-spacing: 8px;
+      text-shadow: 0 0 14px rgba(84, 220, 255, 0.42), 0 2px 0 #022535;
+    }
+
+    .vip-arrows span {
+      display: inline-block;
+      animation: arrowPulse 1.2s infinite ease-in-out;
+    }
+
+    .vip-arrows span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .vip-arrows span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    @keyframes arrowPulse {
+      0%, 70%, 100% {
+        opacity: 0.35;
+        transform: translateX(0);
+      }
+      35% {
+        opacity: 1;
+        transform: translateX(3px);
+      }
+    }
+
+    .progress-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .goal-card {
+      position: relative;
+      padding: 15px 18px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(122, 229, 255, 0.18);
+      background: rgba(6, 12, 34, 0.58);
+      color: var(--text);
+    }
+
+    .goal-card.hidden {
+      display: none;
+    }
+
+    .goal-card.bet-only {
+      padding-top: 22px;
+      padding-bottom: 22px;
+    }
+
+    .monthly-gift-card {
+      display: none;
+      position: relative;
+      min-height: 116px;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 212, 92, 0.28);
+      background:
+        radial-gradient(circle at 14% 45%, rgba(255, 212, 92, 0.24), transparent 22%),
+        linear-gradient(110deg, rgba(104, 57, 226, 0.72), rgba(176, 64, 255, 0.42), rgba(52, 120, 255, 0.34)),
+        rgba(6, 12, 34, 0.68);
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.06);
+    }
+
+    .monthly-gift-card.show {
+      display: grid;
+      grid-template-columns: 104px 1fr 120px;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px;
+    }
+
+    .gift-icon {
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: #5b3100;
+      font-size: 52px;
+      background: linear-gradient(#ffe98f, #c98125);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(255,255,255,0.24);
+    }
+
+    .gift-copy {
+      min-width: 0;
+    }
+
+    .gift-title {
+      color: #fff7d5;
+      font-size: 24px;
+      font-weight: 1000;
+      text-shadow: 0 2px 12px rgba(255, 212, 92, 0.25);
+    }
+
+    .gift-desc {
+      margin-top: 8px;
+      color: #efe8ff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .gift-desc b {
+      color: #ffd45c;
+    }
+
+    .gift-reward {
+      justify-self: end;
+      text-align: center;
+      color: #fff0f2;
+      font-size: 16px;
+      font-weight: 1000;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .gift-reward .red-diamond {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 8px;
+    }
+
+    .gift-reward-count {
+      min-width: 78px;
+      display: inline-flex;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #d7d4ff;
+      background: rgba(17, 18, 111, 0.74);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .recharge-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      min-width: 116px;
+      height: 40px;
+      border-radius: 999px;
+      color: #331a00;
+      font-size: 16px;
+      font-weight: 1000;
+      background: linear-gradient(#fff18b, #d99528);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255,255,255,0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .recharge-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .recharge-btn.hidden,
+    .bet-btn.hidden,
+    .save-point.hidden {
+      display: none;
+    }
+
+    .bet-btn {
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      min-width: 116px;
+      height: 40px;
+      border-radius: 999px;
+      color: #341600;
+      font-size: 16px;
+      font-weight: 1000;
+      background: linear-gradient(#ffbf55, #e15f20);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255,255,255,0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .bet-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .goal-card.locked {
+      padding: 15px 18px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(122, 229, 255, 0.18);
+      background: rgba(6, 12, 34, 0.72);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .goal-card.locked:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 212, 92, 0.52);
+      box-shadow: 0 0 18px rgba(255, 212, 92, 0.12);
+    }
+
+    .goal-head {
+      display: block;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .goal-name {
+      color: #dbeaff;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .goal-name.recharge,
+    .goal-name.bet { color: #dbeaff; }
+
+    .goal-value {
+      position: absolute;
+      left: auto;
+      right: 18px;
+      top: 15px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      text-align: right;
+      z-index: 3;
+      pointer-events: none;
+      text-shadow: none;
+    }
+
+    .goal-value small {
+      color: rgba(230, 236, 255, 0.5);
+      font-size: 13px;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 28px;
+      padding: 0;
+      border-radius: 999px;
+      border: 2px solid rgba(180, 142, 255, 0.5);
+      background: rgba(0, 0, 0, 0.56);
+      overflow: visible;
+      box-shadow: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 30%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff6c36, #ff9d45);
+      box-shadow: 0 0 14px rgba(255, 117, 54, 0.32);
+    }
+
+    .progress-fill.bet {
+      width: 18%;
+      background: #ff8423;
+      box-shadow: 0 0 14px rgba(255, 132, 35, 0.32);
+    }
+
+    .goal-card.unlocked .progress-fill.bet {
+      width: 0%;
+    }
+
+    .goal-card.locked .progress-track {
+      opacity: 0.42;
+      background: repeating-linear-gradient(45deg, rgba(0,0,0,0.72) 0 10px, rgba(35,45,82,0.7) 10px 20px);
+    }
+
+    .goal-card.locked .progress-fill,
+    .goal-card.locked .save-point {
+      display: none;
+    }
+
+    .goal-card.locked .goal-value {
+      display: none;
+    }
+
+    .goal-card.unlocked {
+      border-color: rgba(126, 242, 161, 0.34);
+      background: rgba(7, 24, 42, 0.66);
+    }
+
+    .goal-card.unlocked .goal-value {
+      display: block;
+    }
+
+    .goal-card.unlocked .locked-message {
+      display: none;
+    }
+
+    .goal-card.unlocked .progress-track {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.56);
+    }
+
+    .goal-card.unlocked .progress-fill,
+    .goal-card.unlocked .save-point {
+      display: flex;
+    }
+
+    .goal-card.unlocked .save-point.hidden,
+    .goal-card.unlocked .bet-btn.hidden {
+      display: none;
+    }
+
+    .goal-card.path-maxed .progress-track {
+      opacity: 0.38;
+      background: repeating-linear-gradient(45deg, rgba(0,0,0,0.7) 0 10px, rgba(50,43,87,0.7) 10px 20px);
+    }
+
+    .goal-card.path-maxed .progress-fill,
+    .goal-card.path-maxed .save-point,
+    .goal-card.path-maxed .recharge-btn,
+    .goal-card.path-maxed .goal-value {
+      display: none;
+    }
+
+    .path-max-message {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 6px;
+      color: #fff6c7;
+      font-size: 17px;
+      font-weight: 1000;
+    }
+
+    .goal-card.path-maxed .path-max-message {
+      display: flex;
+    }
+
+    .locked-message {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 6px;
+      color: #fff6c7;
+      font-size: 17px;
+      font-weight: 1000;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
+    }
+
+    .locked-message .lock {
+      color: #ffd45c;
+      font-size: 22px;
+    }
+
+    .goal-card.v0-reward .goal-value,
+    .goal-card.v0-reward .progress-track,
+    .goal-card.v0-reward .bet-btn {
+      display: none;
+    }
+
+    .goal-card.v0-reward .locked-message {
+      display: flex;
+      position: relative;
+      justify-content: center;
+      min-height: 72px;
+      margin: 10px 0 4px;
+      padding: 0 148px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(255, 92, 64, 0.2), rgba(255, 213, 77, 0.12));
+      border: 1px solid rgba(255, 213, 77, 0.28);
+      color: #fff9d8;
+      font-size: 18px;
+    }
+
+    .goal-card.v0-reward .bet-btn {
+      display: block;
+      right: 18px;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+
+    .goal-card.v0-reward .bet-btn:hover {
+      transform: translateY(-50%);
+    }
+
+    .goal-card.locked:not(.v0-reward) .locked-message {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      z-index: 3;
+      margin: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      padding-right: 0;
+    }
+
+    .goal-card.locked:not(.v0-reward) .bet-btn {
+      display: block;
+      right: 18px;
+      top: 50%;
+      bottom: auto;
+      transform: translateY(-50%);
+    }
+
+    .goal-card.locked:not(.v0-reward) .bet-btn:hover {
+      transform: translateY(-50%);
+    }
+
+    .binding-view.active {
+      display: grid;
+      place-items: center;
+    }
+
+    .recharge-view.active {
+      display: grid;
+      place-items: center;
+    }
+
+    .binding-card {
+      width: min(560px, 100%);
+      padding: 28px;
+      border-radius: 10px;
+      border: 1px solid rgba(122, 229, 255, 0.26);
+      background:
+        linear-gradient(135deg, rgba(39, 104, 196, 0.28), rgba(122, 52, 184, 0.2)),
+        rgba(7, 13, 35, 0.78);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+      text-align: center;
+    }
+
+    .binding-icon {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      color: #09142c;
+      background: linear-gradient(#fff18b, #ffbd36);
+      font-size: 36px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .binding-card h2 {
+      margin: 0;
+      color: #fff6c7;
+      font-size: 26px;
+      font-weight: 1000;
+    }
+
+    .binding-card p {
+      margin: 10px auto 18px;
+      max-width: 430px;
+      color: #cfe0ff;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+
+    .binding-form {
+      display: grid;
+      gap: 10px;
+      margin: 0 auto 16px;
+      max-width: 360px;
+    }
+
+    .binding-form input {
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(122, 229, 255, 0.3);
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      padding: 0 14px;
+      font: inherit;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .binding-form input::placeholder {
+      color: rgba(220, 232, 255, 0.48);
+    }
+
+    .binding-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .primary-btn,
+    .ghost-btn {
+      min-width: 116px;
+      height: 42px;
+      border-radius: 999px;
+      font-weight: 1000;
+    }
+
+    .primary-btn {
+      color: #301900;
+      background: linear-gradient(#ffe98f, #d99528);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.24);
+    }
+
+    .ghost-btn {
+      color: #dbeaff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .bind-toast {
+      display: none;
+      margin-top: 14px;
+      color: #9cffb4;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .bind-toast.show {
+      display: block;
+    }
+
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .package {
+      padding: 14px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 212, 92, 0.26);
+      background: rgba(255, 212, 92, 0.08);
+      color: #fff6c7;
+      font-weight: 1000;
+    }
+
+    .package small {
+      display: block;
+      margin-top: 6px;
+      color: #cfe0ff;
+      font-size: 12px;
+    }
+
+    .save-point {
+      position: absolute;
+      left: 35%;
+      top: 25px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #111;
+      font-size: 11px;
+      font-weight: 1000;
+      z-index: 2;
+    }
+
+    .save-point span {
+      min-width: 66px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(#ff7844, #d94b19);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.24);
+      font-size: 14px;
+    }
+
+    .save-point::after {
+      position: absolute;
+      bottom: 28px;
+      left: calc(50% - 2px);
+      content: "";
+      width: 2px;
+      height: 30px;
+      border-radius: 0;
+      background: #ff355c;
+      box-shadow: 0 0 8px rgba(255, 53, 92, 0.45);
+    }
+
+    .lock-badge {
+      width: 34px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #fff6c7;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 212, 92, 0.34);
+      font-size: 16px;
+    }
+
+    .progress-value {
+      display: none;
+      min-width: 88px;
+      justify-content: center;
+      margin: 6px 0 0;
+      padding: 2px 14px;
+      border-radius: 999px;
+      background: linear-gradient(#ec4da2, #b8297b);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 1000;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .vip-status-foot {
+      display: flex;
+      justify-content: center;
+      margin-top: 34px;
+      color: #dce8ff;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .vip-status-foot b {
+      color: #e40000;
+    }
+
+    .tables {
+      display: grid;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .benefits-view.active {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .benefits-view .tables {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .benefits-view .vip-section.active {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .benefits-view .table-scroll {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .benefits-view .table-scroll table {
+      height: 100%;
+    }
+
+    .benefits-view .table-scroll th,
+    .benefits-view .table-scroll td {
+      min-height: 46px;
+    }
+
+    .benefits-view .table-scroll thead th {
+      height: 66px;
+      min-height: 66px;
+    }
+
+    .benefits-view .table-scroll tbody td {
+      height: 46px;
+      min-height: 46px;
+    }
+
+    .settlement-timer {
+      width: fit-content;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 7px 16px 7px 10px;
+      border-radius: 999px;
+      color: #f6fbff;
+      background: linear-gradient(90deg, rgba(19, 28, 59, 0.94), rgba(22, 68, 57, 0.9));
+      border: 1px solid rgba(122, 229, 255, 0.22);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26), inset 0 0 0 1px rgba(255,255,255,0.05);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .settlement-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #5f3300;
+      background: radial-gradient(circle at 35% 28%, #fff6ae, #ffbf35 62%, #b86d0e);
+      border: 2px solid #ffe277;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      font-size: 21px;
+    }
+
+    .settlement-label {
+      color: rgba(218, 235, 255, 0.8);
+      font-size: 13px;
+      font-weight: 800;
+      margin-right: 2px;
+    }
+
+    .level-pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0 0;
+    }
+
+    .level-label {
+      min-width: 46px;
+      text-align: center;
+      color: #eaf4ff;
+      font-size: 15px;
+      font-weight: 1000;
+    }
+
+    .arrow-btn {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #061426;
+      background: linear-gradient(#78e6ff, #2ba4e6);
+      font-size: 24px;
+      font-weight: 1000;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .arrow-btn:hover { transform: translateY(-1px); }
+    .arrow-btn[disabled] { opacity: 0.32; cursor: default; transform: none; }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 0;
+      padding: 5px;
+      border-radius: 8px;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(90deg, rgba(38, 174, 230, 0.24), rgba(255, 212, 92, 0.09));
+      border: 1px solid var(--line);
+      border-bottom: 0;
+    }
+
+    .sub-tab {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 6px;
+      background: transparent;
+      color: #bfd4f4;
+      font-weight: 1000;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .sub-tab.active {
+      color: #071424;
+      background: linear-gradient(#73e4ff, #2ba4e6);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255,255,255,0.34);
+    }
+
+    .sub-tab.sv-tab {
+      flex: 1.12;
+      color: #ffe7a3;
+      background:
+        linear-gradient(135deg, rgba(255, 212, 92, 0.16), rgba(118, 54, 171, 0.34)),
+        rgba(7, 13, 35, 0.72);
+      border: 1px solid rgba(255, 212, 92, 0.28);
+      text-shadow: 0 1px 8px rgba(255, 212, 92, 0.18);
+    }
+
+    .sub-tab.sv-tab.active {
+      color: #321339;
+      background: linear-gradient(#ffe98f, #d99528 48%, #7b35b5);
+      box-shadow: 0 8px 22px rgba(255, 212, 92, 0.2), inset 0 0 0 1px rgba(255,255,255,0.38);
+    }
+
+    .vip-section {
+      display: none;
+    }
+
+    .vip-section.active {
+      display: block;
+      animation: in 180ms ease-out both;
+    }
+
+    .table-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 8px 8px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      background: rgba(9, 17, 46, 0.72);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .table-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      background: linear-gradient(90deg, rgba(38, 174, 230, 0.24), rgba(255, 212, 92, 0.09));
+      border-bottom: 1px solid rgba(122, 229, 255, 0.18);
+    }
+
+    .table-head h2 {
+      margin: 0;
+      color: #f3fbff;
+      font-size: 17px;
+      font-weight: 1000;
+    }
+
+    .table-head span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(84, 220, 255, 0.55) rgba(0, 0, 0, 0.22);
+      cursor: grab;
+      user-select: none;
+      position: relative;
+    }
+
+    .table-scroll.dragging {
+      cursor: grabbing;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1420px;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      position: relative;
+      z-index: 1;
+    }
+
+    .vip-section[data-vip-section="sv"] table {
+      min-width: 680px;
+    }
+
+    th,
+    td {
+      height: 46px;
+      padding: 8px 9px;
+      text-align: center;
+      vertical-align: middle;
+      border-right: 1px solid rgba(161, 197, 255, 0.14);
+      border-bottom: 1px solid rgba(161, 197, 255, 0.14);
+      color: #eaf2ff;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.25;
+      background: rgba(19, 32, 77, 0.64);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    th:last-child, td:last-child { border-right: 0; }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #18366d;
+      color: #fff;
+      height: 66px;
+      font-size: 18px;
+      font-weight: 1000;
+    }
+
+    .item {
+      width: 148px;
+      text-align: left;
+      color: #cfe4ff;
+      background: #20284a;
+      font-size: 13px;
+      font-weight: 900;
+      position: sticky;
+      left: 0;
+      z-index: 8;
+      box-shadow: 8px 0 0 rgba(6, 12, 34, 0.92);
+    }
+
+    thead .item {
+      z-index: 12;
+      background: #243968;
+    }
+
+    .vip {
+      color: #f8fbff;
+      background: linear-gradient(#24477f, #17305d);
+    }
+
+    .gold {
+      color: var(--gold);
+      font-size: 17px;
+      font-family: Consolas, monospace;
+      font-weight: 1000;
+      background: rgba(255, 212, 92, 0.09);
+    }
+
+    .permanent {
+      color: var(--green);
+      background: rgba(126, 242, 161, 0.1);
+    }
+
+    .note {
+      color: var(--orange);
+      background: rgba(255, 212, 92, 0.12);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .note.merged-current {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 212, 92, 0.12);
+    }
+
+    .merge-highlight {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--merge-index) * var(--merge-width));
+      width: var(--merge-width);
+      pointer-events: none;
+      background: rgba(126, 91, 255, 0.34);
+      border-left: 2px solid rgba(127, 183, 255, 0.85);
+      border-right: 2px solid rgba(127, 183, 255, 0.85);
+      box-shadow: inset 0 0 18px rgba(132, 91, 255, 0.26);
+    }
+
+    .merge-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .locked {
+      color: #dbe7ff;
+      background: rgba(84, 220, 255, 0.08);
+    }
+
+    .percent {
+      color: #fff4c7;
+      font-family: Consolas, monospace;
+      font-weight: 1000;
+    }
+
+    .sv-cell {
+      color: #f1dfff;
+      background: rgba(122, 52, 184, 0.2);
+    }
+
+    .current-level-cell {
+      color: #f5f0ff;
+      background:
+        linear-gradient(180deg, rgba(126, 91, 255, 0.34), rgba(78, 28, 154, 0.34)),
+        rgba(26, 10, 75, 0.38);
+      box-shadow:
+        inset 2px 0 0 rgba(127, 183, 255, 0.72),
+        inset -2px 0 0 rgba(127, 183, 255, 0.72),
+        inset 0 0 18px rgba(132, 91, 255, 0.42);
+      position: relative;
+      z-index: 1;
+    }
+
+    th.sv-head {
+      background: linear-gradient(#7b36b5, #562184);
+      color: #fff;
+    }
+
+    th.current-level-cell {
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(116, 213, 255, 0.5), rgba(92, 52, 203, 0.68)),
+        #32206d;
+      text-shadow: 0 0 10px rgba(166, 219, 255, 0.7);
+    }
+
+    .placeholder {
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border-radius: 8px;
+      border: 1px solid rgba(122, 229, 255, 0.2);
+      background: rgba(8, 15, 40, 0.58);
+      color: #dcecff;
+      font-size: 28px;
+      font-weight: 1000;
+    }
+
+    .placeholder small {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .task-page {
+      min-height: 100%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid rgba(84, 220, 255, 0.28);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 59, 245, 0.22), transparent 30%),
+        linear-gradient(180deg, #1238d2 0%, #3615a9 44%, #081f86 100%);
+      box-shadow: inset 0 0 42px rgba(84, 220, 255, 0.14);
+      padding: 18px 24px 22px;
+    }
+
+    .task-page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .task-countdown {
+      position: relative;
+      z-index: 1;
+      width: fit-content;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: -6px auto 12px;
+      padding: 7px 18px;
+      border-radius: 6px;
+      color: #fffbd0;
+      background: linear-gradient(#4b1a8e, #1d0d53);
+      border: 2px solid rgba(255, 93, 247, 0.82);
+      box-shadow: 0 0 16px rgba(255, 93, 247, 0.55), inset 0 0 0 1px rgba(255,255,255,0.18);
+      font-size: 22px;
+      font-weight: 1000;
+    }
+
+    .task-hero {
+      position: relative;
+      z-index: 1;
+      min-height: 150px;
+      display: grid;
+      grid-template-columns: 190px 1fr 230px;
+      align-items: center;
+      gap: 12px;
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+      padding: 16px 22px;
+      background:
+        radial-gradient(circle at 52% 50%, rgba(255, 251, 110, 0.45), transparent 34%),
+        linear-gradient(100deg, #ee3e27, #ff9e20 48%, #dc1f28);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.24);
+    }
+
+    .coupon {
+      transform: rotate(-5deg);
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: center;
+      min-height: 92px;
+      border-radius: 8px;
+      background: #fff2af;
+      color: #b82121;
+      border: 3px dashed rgba(184, 33, 33, 0.55);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.24);
+      font-weight: 1000;
+      text-align: center;
+    }
+
+    .coupon-face {
+      font-size: 42px;
+    }
+
+    .coupon-text {
+      font-size: 24px;
+      line-height: 1.05;
+    }
+
+    .hero-title {
+      text-align: center;
+      color: #fff9c7;
+      font-size: 50px;
+      line-height: 0.98;
+      font-weight: 1000;
+      text-shadow:
+        0 5px 0 #8b150e,
+        3px 0 0 #8b150e,
+        -3px 0 0 #8b150e,
+        0 0 10px rgba(255,255,255,0.38);
+    }
+
+    .hero-prizes {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      font-size: 62px;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.35));
+    }
+
+    .task-info {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 22px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(135deg, rgba(91, 39, 211, 0.94), rgba(57, 76, 218, 0.9));
+      border: 1px solid rgba(122, 229, 255, 0.22);
+      border-top: 0;
+    }
+
+    .task-info-title {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .task-info-title b {
+      color: #fff35d;
+      font-weight: 1000;
+    }
+
+    .task-info-copy {
+      margin-top: 8px;
+      color: rgba(226, 236, 255, 0.76);
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .claim-btn {
+      min-width: 150px;
+      height: 54px;
+      border-radius: 999px;
+      color: rgba(255,255,255,0.64);
+      background: linear-gradient(#8c7fe0, #5945b8);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.28), inset 0 0 0 1px rgba(255,255,255,0.16);
+      font-size: 22px;
+      font-weight: 1000;
+    }
+
+    .task-card {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 210px 150px;
+      align-items: center;
+      gap: 20px;
+      padding: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(70, 43, 211, 0.95), rgba(49, 85, 213, 0.92));
+      border: 1px solid rgba(122, 229, 255, 0.22);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    }
+
+    .task-ribbon {
+      position: absolute;
+      left: -14px;
+      top: -12px;
+      padding: 7px 14px;
+      transform: rotate(-14deg);
+      border-radius: 4px;
+      color: #fff;
+      background: linear-gradient(#29d9ff, #1d58c8);
+      font-size: 18px;
+      font-weight: 1000;
+      text-shadow: 0 2px 0 rgba(0,0,0,0.3);
+      box-shadow: 0 8px 14px rgba(0,0,0,0.25);
+    }
+
+    .task-name {
+      color: #eee8ff;
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .task-progress {
+      margin-top: 14px;
+      height: 28px;
+      position: relative;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.5);
+      overflow: hidden;
+      box-shadow: inset 0 2px 7px rgba(0,0,0,0.4);
+    }
+
+    .task-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7839, #ffd04d);
+    }
+
+    .task-progress span {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 1000;
+      text-shadow: 0 2px 3px rgba(0,0,0,0.5);
+    }
+
+    .task-rewards {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .reward-item {
+      min-width: 72px;
+      text-align: center;
+      color: #dcd8ff;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .reward-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 6px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.2);
+      font-size: 38px;
+    }
+
+    .go-btn {
+      height: 54px;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(#8dff28, #18a900);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.26);
+      font-size: 24px;
+      font-weight: 1000;
+    }
+
+    .rebate-page {
+      min-height: 100%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid rgba(84, 220, 255, 0.28);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(84, 220, 255, 0.3), transparent 25%),
+        linear-gradient(180deg, #0748d6 0%, #086de6 28%, #1733bd 58%, #06208d 100%);
+      box-shadow: inset 0 0 40px rgba(84, 220, 255, 0.16);
+    }
+
+    .rebate-page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    .rebate-top {
+      position: relative;
+      z-index: 1;
+      height: 122px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      gap: 16px;
+      padding: 16px 22px 0;
+      border-bottom: 3px solid rgba(84, 220, 255, 0.65);
+    }
+
+    .rebate-tools,
+    .rebate-balance {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rebate-balance {
+      justify-content: flex-end;
+    }
+
+    .rebate-help,
+    .rebate-close {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #dcf8ff;
+      background: linear-gradient(#2ad5ff, #087ad7);
+      border: 2px solid rgba(183, 244, 255, 0.72);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28), inset 0 0 0 2px rgba(255,255,255,0.12);
+      font-size: 34px;
+      font-weight: 1000;
+    }
+
+    .rebate-close {
+      font-size: 32px;
+    }
+
+    .rebate-pill {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: linear-gradient(#122056, #07133f);
+      color: #f7fbff;
+      border: 1px solid rgba(84, 220, 255, 0.46);
+      box-shadow: inset 0 0 10px rgba(84, 220, 255, 0.15), 0 6px 16px rgba(0,0,0,0.28);
+      font-size: 22px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .coin {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff16a;
+      background: radial-gradient(circle at 34% 28%, #fff4a8, #ffc400 58%, #b86504);
+      border: 2px solid #ffe26b;
+      font-weight: 1000;
+      text-shadow: 0 2px 1px rgba(133, 67, 0, 0.58);
+    }
+
+    .red-diamond {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: #fff2f4;
+      font-size: 0;
+      transform: rotate(45deg);
+      border-radius: 9px;
+      background: linear-gradient(135deg, #ff9ab0, #e8294a 52%, #8d1029);
+      border: 2px solid #ffc8d2;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.14), 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .red-diamond::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.72);
+      transform: translate(-4px, -4px);
+    }
+
+    .rebate-title {
+      text-align: center;
+      color: #fff36c;
+      font-size: 44px;
+      line-height: 0.86;
+      font-weight: 1000;
+      letter-spacing: 0;
+      text-shadow:
+        0 4px 0 #063da4,
+        0 -2px 0 #0a2d83,
+        3px 0 0 #0a2d83,
+        -3px 0 0 #0a2d83,
+        0 8px 14px rgba(0, 0, 0, 0.36);
+    }
+
+    .rebate-title span {
+      display: block;
+      margin-top: 10px;
+      font-size: 32px;
+    }
+
+    .rebate-ladder {
+      position: relative;
+      z-index: 1;
+      min-height: 282px;
+      padding: 30px 34px 26px 100px;
+      background: linear-gradient(180deg, rgba(0, 217, 255, 0.28), rgba(236, 52, 255, 0.34));
+      overflow-x: auto;
+    }
+
+    .rebate-ladder-inner {
+      min-width: 930px;
+      position: relative;
+    }
+
+    .bet-label {
+      position: absolute;
+      left: -86px;
+      top: 146px;
+      width: 76px;
+      min-height: 62px;
+      display: grid;
+      place-items: center;
+      padding-left: 6px;
+      color: #b9cbff;
+      font-size: 24px;
+      line-height: 1.05;
+      font-weight: 1000;
+      background: linear-gradient(90deg, rgba(25, 24, 130, 0.96), rgba(24, 35, 119, 0.84));
+      border-radius: 8px 20px 20px 8px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.42);
+    }
+
+    .reward-row,
+    .threshold-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 26px;
+      align-items: center;
+    }
+
+    .reward-box {
+      height: 126px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 22px;
+      color: #fff;
+      background: #231069;
+      border: 4px solid #00bfff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 0 18px rgba(0, 213, 255, 0.32);
+    }
+
+    .reward-box::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: calc(50% - 14px);
+      width: 28px;
+      height: 28px;
+      transform: rotate(45deg);
+      background: #231069;
+      border-right: 4px solid #00bfff;
+      border-bottom: 4px solid #00bfff;
+    }
+
+    .reward-rate {
+      color: #fff;
+      font-size: 28px;
+      font-weight: 1000;
+      text-shadow: 0 0 8px #ff35ff, 0 2px 0 #b000d4;
+    }
+
+    .ladder-line {
+      height: 10px;
+      margin: 36px 0 10px;
+      border-radius: 999px;
+      background: #050508;
+      position: relative;
+      box-shadow: 0 2px 0 rgba(255,255,255,0.18);
+    }
+
+    .threshold-row {
+      margin-top: -22px;
+    }
+
+    .threshold {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #e8efff;
+      font-size: 27px;
+      font-weight: 1000;
+      text-shadow: 0 3px 0 rgba(20, 20, 110, 0.8), 0 0 8px rgba(255,255,255,0.4);
+    }
+
+    .threshold::before {
+      content: "";
+      width: 24px;
+      height: 24px;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      background: #030303;
+      box-shadow: 0 0 0 2px #030303;
+    }
+
+    .rebate-bottom {
+      position: relative;
+      z-index: 1;
+      width: min(620px, 72%);
+      min-height: 112px;
+      margin: 8px auto 0;
+      padding: 22px 28px 18px;
+      text-align: center;
+      background: linear-gradient(#08d9ff, #035ed2);
+      border: 2px solid rgba(80, 255, 255, 0.74);
+      border-bottom: 0;
+      clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+      box-shadow: 0 -8px 22px rgba(255, 48, 245, 0.3);
+    }
+
+    .rebate-total {
+      color: #ffe95c;
+      font-size: 30px;
+      font-weight: 1000;
+      text-shadow: 0 3px 0 #7536c8, 0 0 8px rgba(0,0,0,0.32);
+    }
+
+    .rebate-formula {
+      margin-top: 8px;
+      color: #ecfaff;
+      font-size: 17px;
+      font-weight: 900;
+      text-shadow: 0 2px 2px rgba(0,0,0,0.28);
+    }
+
+    .rebate-center {
+      min-height: 100%;
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(255, 213, 92, 0.22), transparent 24%),
+        radial-gradient(circle at 16% 18%, rgba(84, 220, 255, 0.16), transparent 26%),
+        linear-gradient(135deg, rgba(19, 34, 83, 0.96), rgba(28, 23, 74, 0.96));
+      box-shadow: inset 0 0 42px rgba(84, 220, 255, 0.12);
+    }
+
+    .rebate-center[data-rebate-theme="gold"] {
+      background:
+        radial-gradient(circle at 78% 10%, rgba(255, 213, 92, 0.26), transparent 25%),
+        radial-gradient(circle at 16% 18%, rgba(255, 139, 64, 0.16), transparent 26%),
+        linear-gradient(135deg, rgba(31, 36, 74, 0.96), rgba(50, 30, 24, 0.96));
+    }
+
+    .rebate-center::before {
+      background:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.42;
+    }
+
+    .rebate-orb {
+      position: absolute;
+      right: -120px;
+      top: -140px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(175, 86, 255, 0.28), transparent 64%);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .rebate-center[data-rebate-theme="gold"] .rebate-orb {
+      background: radial-gradient(circle, rgba(255, 182, 48, 0.28), transparent 64%);
+    }
+
+    .rebate-center-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      min-height: 50px;
+      padding: 0 82px 0 328px;
+    }
+
+    .rebate-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rebate-crown {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: #fff8cb;
+      background: linear-gradient(135deg, #ffe36d, #8b5b16);
+      border: 1px solid rgba(255,255,255,0.24);
+      font-size: 33px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.38);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.32);
+    }
+
+    .rebate-brand h2 {
+      margin: 0;
+      color: #fff;
+      font-size: 27px;
+      font-weight: 1000;
+      letter-spacing: 0;
+    }
+
+    .rebate-brand p {
+      margin: 5px 0 0;
+      color: rgba(201, 216, 245, 0.58);
+      font-size: 10px;
+      font-weight: 1000;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .rebate-wager-input {
+      min-width: 320px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 0 16px rgba(84, 220, 255, 0.08), 0 12px 24px rgba(0,0,0,0.22);
+    }
+
+    .rebate-wager-input.compact {
+      min-width: 220px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.26);
+    }
+
+    .rebate-wager-input span {
+      color: rgba(217, 230, 255, 0.58);
+      font-size: 11px;
+      font-weight: 1000;
+    }
+
+    .rebate-wager-input input {
+      width: 148px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #fff;
+      text-align: right;
+      font-family: inherit;
+      font-size: 28px;
+      font-weight: 1000;
+    }
+
+    .rebate-wager-input.compact input {
+      width: 104px;
+      font-size: 20px;
+    }
+
+    .rebate-tier-tabs {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 7px;
+      flex: 1;
+      min-width: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.04);
+    }
+
+    .rebate-tier-tabs button {
+      min-width: 64px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      color: rgba(220, 231, 255, 0.62);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.05);
+      font-size: 13px;
+      font-weight: 1000;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .rebate-tier-tabs button:hover,
+    .rebate-tier-tabs button.active {
+      transform: translateY(-1px);
+      color: #231300;
+      background: linear-gradient(180deg, #ffe36a, #c78318);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.24);
+    }
+
+    .top-rebate-tier-tabs {
+      display: none;
+      flex: none;
+      width: auto;
+      min-width: 0;
+      padding: 8px 10px;
+      margin-right: 10px;
+      flex-wrap: nowrap;
+      background: rgba(255,255,255,0.07);
+    }
+
+    .top-rebate-tier-tabs.show {
+      display: flex;
+    }
+
+    .top-rebate-tier-tabs button {
+      min-width: 54px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .rebate-center-body {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: stretch;
+      padding: 0 4px 0;
+    }
+
+    .rebate-progress-card,
+    .rebate-upgrade-card {
+      border-radius: 26px;
+      background: rgba(3, 7, 25, 0.58);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.25), inset 0 0 28px rgba(84, 220, 255, 0.06);
+    }
+
+    .rebate-progress-card {
+      padding: 34px 26px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.08), transparent 6%, transparent 94%, rgba(255, 214, 78, 0.28)),
+        rgba(3, 7, 25, 0.64);
+    }
+
+    .rebate-main-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .rebate-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 1000;
+    }
+
+    .rebate-card-title b {
+      color: #ff69db;
+      font-size: 26px;
+      text-shadow: 0 0 18px rgba(255, 91, 216, 0.36);
+    }
+
+    .rebate-event-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: #f3fbff;
+      background: linear-gradient(180deg, rgba(52, 90, 121, 0.9), rgba(25, 82, 69, 0.86));
+      border: 1px solid rgba(126, 242, 161, 0.25);
+      box-shadow: inset 0 0 12px rgba(126, 242, 161, 0.08), 0 8px 18px rgba(0,0,0,0.24);
+      font-size: 13px;
+      font-weight: 1000;
+      white-space: nowrap;
+    }
+
+    .rebate-event-countdown .settlement-icon {
+      width: 24px;
+      height: 24px;
+      font-size: 15px;
+    }
+
+    .rebate-center[data-rebate-theme="gold"] .rebate-card-title b {
+      color: #ffd957;
+      text-shadow: 0 0 18px rgba(255, 194, 65, 0.34);
+    }
+
+    .rocket {
+      color: #66e4ff;
+      font-size: 26px;
+      font-weight: 1000;
+    }
+
+    .rebate-track-wrap {
+      position: relative;
+      height: 74px;
+      padding: 20px 10px 0;
+    }
+
+    .rebate-track-line {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: #02040c;
+      border: 1px solid rgba(0,0,0,0.68);
+      overflow: hidden;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.7), 0 0 0 2px rgba(0,0,0,0.18);
+    }
+
+    .rebate-track-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7a39ff, #ff62d4, #ff4f9a);
+      position: relative;
+      transition: width 650ms ease;
+    }
+
+    .rebate-center[data-rebate-theme="gold"] .rebate-track-fill {
+      background: linear-gradient(90deg, #f47c22, #ffd34d, #ffe879);
+    }
+
+    .rebate-track-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+      animation: rebateShimmer 1.8s linear infinite;
+    }
+
+    @keyframes rebateShimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    .rebate-milestones {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 10px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .rebate-milestone {
+      width: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: rgba(205, 219, 247, 0.52);
+      font-size: 16px;
+      font-weight: 1000;
+      text-shadow: 0 2px 3px rgba(0,0,0,0.58);
+    }
+
+    .rebate-dot {
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #111421;
+      border: 4px solid #343a52;
+      color: #fff;
+      font-size: 11px;
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.34);
+    }
+
+    .rebate-milestone.active {
+      color: #fff;
+    }
+
+    .rebate-milestone.active .rebate-dot {
+      background: linear-gradient(135deg, #7c3cff, #ff55d0);
+      border-color: #fff;
+      box-shadow: 0 0 18px rgba(176, 91, 255, 0.48);
+    }
+
+    .rebate-center[data-rebate-theme="gold"] .rebate-milestone.active .rebate-dot {
+      background: linear-gradient(135deg, #ff8a2a, #ffd34f);
+      box-shadow: 0 0 18px rgba(255, 194, 65, 0.42);
+    }
+
+    .rebate-next-hint {
+      min-height: 22px;
+      margin: 6px 0 0;
+      color: rgba(217, 230, 255, 0.66);
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .rebate-next-hint b {
+      color: #fff;
+    }
+
+    .rebate-upgrade-card {
+      min-height: 96px;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: minmax(184px, 0.38fr) 255px minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      background: rgba(3, 7, 25, 0.66);
+    }
+
+    .rebate-level-compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .rebate-level-badge {
+      min-height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: #fff6d2;
+      background: linear-gradient(135deg, #2d3557, #13182d);
+      border: 2px solid #e4bd42;
+      font-size: 25px;
+      font-weight: 1000;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.48);
+    }
+
+    .rebate-level-badge.current {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .rebate-level-badge.current[data-hide-label]::after {
+      content: "當下";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: #132446;
+      background: #8beaff;
+      font-size: 10px;
+      font-weight: 1000;
+      text-shadow: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.24);
+    }
+
+    .rebate-current-picker {
+      position: absolute;
+      left: 82px;
+      bottom: 88px;
+      z-index: 8;
+      display: none;
+      grid-template-columns: repeat(4, 58px);
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(5, 10, 32, 0.96);
+      border: 1px solid rgba(84, 220, 255, 0.36);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.42), inset 0 0 18px rgba(84, 220, 255, 0.08);
+    }
+
+    .rebate-current-picker.show {
+      display: grid;
+    }
+
+    .rebate-current-picker button {
+      min-height: 34px;
+      border-radius: 8px;
+      color: #dce9ff;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 12px;
+      font-weight: 1000;
+    }
+
+    .rebate-current-picker button.active {
+      color: #211400;
+      background: linear-gradient(180deg, #ffe36a, #c78318);
+      box-shadow: 0 0 14px rgba(255, 211, 82, 0.32);
+    }
+
+    .rebate-level-badge.next {
+      background: linear-gradient(135deg, #ffe163, #9d6814);
+      color: #fff;
+    }
+
+    .rebate-arrow-flow {
+      display: flex;
+      gap: 2px;
+      color: #62e6ff;
+      font-size: 36px;
+      font-weight: 1000;
+      text-shadow: 0 0 14px rgba(98, 230, 255, 0.45);
+    }
+
+    .rebate-arrow-flow span {
+      animation: rebateArrowPulse 1.25s ease-in-out infinite;
+    }
+
+    .rebate-arrow-flow span:nth-child(2) { animation-delay: 0.14s; }
+    .rebate-arrow-flow span:nth-child(3) { animation-delay: 0.28s; }
+
+    @keyframes rebateArrowPulse {
+      0%, 100% { opacity: 0.36; transform: translateX(0); }
+      50% { opacity: 1; transform: translateX(4px); }
+    }
+
+    .rebate-diamond-result {
+      position: relative;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+
+    .rebate-info-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #dff8ff;
+      background: linear-gradient(#4edfff, #166ebc);
+      border: 1px solid rgba(210, 249, 255, 0.72);
+      font-size: 14px;
+      font-weight: 1000;
+      box-shadow: 0 0 10px rgba(84, 220, 255, 0.34);
+    }
+
+    .rebate-tip {
+      position: absolute;
+      left: 10px;
+      bottom: calc(100% + 8px);
+      width: 286px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #ecfaff;
+      background: rgba(4, 9, 28, 0.96);
+      border: 1px solid rgba(84, 220, 255, 0.42);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 900;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.34);
+    }
+
+    .rebate-tip.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .rebate-diamond-result > span {
+      display: block;
+      color: rgba(217, 230, 255, 0.66);
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .rebate-diamond-result strong {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 1000;
+    }
+
+    .rebate-compare-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      color: #dfeaff;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(126, 242, 161, 0.28);
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 900;
+    }
+
+    .rebate-compare-box b {
+      color: #8ff4ad;
+    }
+
+    .rebate-formula-line {
+      color: rgba(217, 230, 255, 0.54);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .rebate-ladder-panel {
+      position: relative;
+      min-height: 224px;
+      padding: 16px 24px 12px 72px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(41, 184, 255, 0.22), rgba(160, 65, 255, 0.24)),
+        rgba(7, 16, 54, 0.42);
+      border: 1px solid rgba(84, 220, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .rebate-ladder-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .rebate-ladder-title {
+      position: absolute;
+      left: 14px;
+      top: 128px;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #d9eaff;
+      background: linear-gradient(135deg, #25318d, #111963);
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 1000;
+      text-shadow: 0 2px 3px rgba(0,0,0,0.45);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.28);
+    }
+
+    .rebate-reward-bubbles {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .rebate-reward-bubble {
+      width: 76px;
+      min-height: 76px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #25116f, #17094a);
+      border: 3px solid #36d5ff;
+      box-shadow: 0 0 14px rgba(54, 213, 255, 0.34), inset 0 0 20px rgba(81, 44, 196, 0.5);
+    }
+
+    .rebate-reward-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -13px;
+      width: 21px;
+      height: 21px;
+      transform: translateX(-50%) rotate(45deg);
+      background: #17094a;
+      border-right: 3px solid #36d5ff;
+      border-bottom: 3px solid #36d5ff;
+      z-index: 0;
+    }
+
+    .rebate-reward-bubble.active {
+      border-color: #ff76f1;
+      box-shadow: 0 0 18px rgba(255, 118, 241, 0.48), inset 0 0 24px rgba(126, 64, 255, 0.58);
+    }
+
+    .rebate-reward-bubble.active::after {
+      border-color: #ff76f1;
+    }
+
+    .rebate-reward-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff16a;
+      background: radial-gradient(circle at 34% 28%, #fff4a8, #ffc400 58%, #b86504);
+      border: 2px solid #ffe26b;
+      font-size: 17px;
+      font-weight: 1000;
+      text-shadow: 0 2px 1px rgba(133, 67, 0, 0.58);
+      position: relative;
+      z-index: 1;
+    }
+
+    .rebate-reward-rate {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 1000;
+      text-shadow: 0 0 8px rgba(255, 77, 245, 0.9), 0 2px 2px rgba(0,0,0,0.54);
+      position: relative;
+      z-index: 1;
+    }
+
+    .rebate-total-panel {
+      width: min(620px, 78%);
+      margin: auto auto 0;
+      padding: 12px 20px 10px;
+      border-radius: 20px 20px 8px 8px;
+      background: linear-gradient(180deg, rgba(84, 220, 255, 0.9), rgba(47, 111, 219, 0.72));
+      border: 1px solid rgba(125, 238, 255, 0.55);
+      text-align: center;
+      box-shadow: 0 -8px 18px rgba(255, 48, 245, 0.18);
+    }
+
+    .rebate-total-line {
+      color: #ffe95c;
+      font-size: 21px;
+      font-weight: 1000;
+      text-shadow: 0 2px 0 rgba(73, 54, 170, 0.75);
+    }
+
+    .rebate-total-input {
+      width: 154px;
+      margin-left: 4px;
+      border: 0;
+      outline: 0;
+      background: rgba(7, 26, 78, 0.26);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.45);
+      color: #ffe95c;
+      font: inherit;
+      font-weight: 1000;
+      text-align: center;
+      text-shadow: inherit;
+      border-radius: 8px 8px 3px 3px;
+    }
+
+    .rebate-total-input:focus {
+      background: rgba(7, 26, 78, 0.46);
+      border-bottom-color: #fff59a;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (max-width: 840px) {
+      body { padding: 8px; }
+      .app {
+        grid-template-columns: 112px 1fr;
+        width: min(calc(100vw - 16px), calc((100vh - 16px) * 16 / 9));
+        aspect-ratio: 16 / 9;
+        height: auto;
+        max-height: calc(100vh - 16px);
+      }
+      .side { padding: 12px 7px; }
+      .side-button { min-height: 64px; padding: 8px; }
+      .side-button strong { font-size: 15px; }
+      .top { padding: 14px 12px 10px; }
+      .title h1 { font-size: 24px; }
+      .content { padding: 0 10px 12px; }
+      .vip-status { width: min(100%, 680px); padding: 14px; }
+      .vip-state-top { grid-template-columns: 150px 1fr 150px; gap: 14px; }
+      .vip-card { height: 98px; font-size: 25px; }
+      .vip-card b { font-size: 54px; }
+      .vip-arrows { font-size: 42px; letter-spacing: 3px; }
+      .goal-value { font-size: 13px; top: 47px; }
+      .vip-status-foot { font-size: 12px; }
+      table { min-width: 820px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="side" aria-label="VIP 選單">
+      <button class="side-button active" data-tab="vip">
+        <strong>VIP狀態</strong>
+      </button>
+      <button class="side-button" data-tab="benefits">
+        <strong>VIP權益</strong>
+      </button>
+      <button class="side-button" data-tab="task">
+        <strong>專屬任務</strong>
+        <span data-countdown-short="">26天14小時</span>
+      </button>
+      <button class="side-button" data-tab="rebate">
+        <strong>押注回饋</strong>
+        <span data-rebate-cycle-countdown="">8天23小時</span>
+      </button>
+    </aside>
+
+    <section class="main">
+      <header class="top">
+        <div class="title">
+          <h1 id="pageTitle">VIP狀態</h1>
+          <p id="pageSub">查看目前等級、升級進度與保級門檻</p>
+        </div>
+        <div class="top-actions">
+          <div class="rebate-tier-tabs top-rebate-tier-tabs" id="rebateTopTierTabs" aria-label="押注回饋測試等級切換">
+            <button type="button" data-rebate-tier="V3">V3</button>
+            <button type="button" data-rebate-tier="V4">V4</button>
+            <button type="button" data-rebate-tier="V5">V5</button>
+            <button type="button" data-rebate-tier="V6">V6</button>
+            <button type="button" data-rebate-tier="V7">V7</button>
+            <button type="button" data-rebate-tier="SV1">SV1</button>
+            <button type="button" data-rebate-tier="SV2">SV2</button>
+            <button type="button" data-rebate-tier="SV3" class="active">SV3</button>
+          </div>
+          <button class="close" aria-label="關閉" onclick="window.location.href='index.html?vipDowngrade=1'">X</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view vip-state-view active" data-view="vip">
+          <div class="vip-status" aria-label="目前 VIP 進度">
+            <div class="vip-state-top">
+              <button class="vip-card" onclick="jumpToCurrentBenefit()"><span class="vip-card-label" id="currentVipPrefix"></span><b id="currentVipNumber">SV3</b></button>
+              <div class="vip-arrows" aria-hidden="true"><span>›</span><span>›</span><span>›</span></div>
+              <button class="vip-card next" onclick="jumpToCurrentBenefit()"><span class="vip-card-label" id="nextVipPrefix"></span><b id="nextVipNumber">MAX</b></button>
+            </div>
+
+            <div class="vip-progress">
+              <div class="progress-list">
+                <div class="goal-card hidden" id="rechargeGoalCard">
+                  <div class="goal-head">
+                    <div class="goal-name recharge">當月儲值金額</div>
+                  </div>
+                  <div class="path-max-message">儲值路徑已達上限</div>
+                  <div class="goal-value"><span id="rechargeCurrent">3,000</span><small>/<span id="rechargeTarget">MAX</span></small></div>
+                  <div class="progress-track" aria-label="當月儲值目標 3000 / 8000">
+                    <div class="save-point hidden" id="rechargeKeepMarker" style="left: 100%;"><span id="rechargeKeepPoint">80,000</span></div>
+                    <div class="progress-fill" id="rechargeFill" style="width: 3.75%;"></div>
+                  </div>
+                  <div class="vip-status-foot">
+                    <span id="rechargeHint"></span>
+                  </div>
+                  <button class="recharge-btn hidden" id="rechargeButton" onclick="setTab(&#39;recharge&#39;)">儲值</button>
+                </div>
+
+                <div class="monthly-gift-card show" id="monthlyGiftCard">
+                  <div class="gift-icon">🎁</div>
+                  <div class="gift-copy">
+                    <div class="gift-title">每月1號回饋禮</div>
+                    <div class="gift-desc" id="monthlyGiftDesc">請透過押注晉升<b>SV1</b>等級，每月1號可獲得高額回饋禮<b>1,000紅鑽</b>。</div>
+                  </div>
+                  <div class="gift-reward" id="monthlyGiftReward">
+                    <div class="red-diamond"></div>
+                    <span class="gift-reward-count">x1,000</span>
+                  </div>
+                </div>
+
+                <div class="goal-card locked" id="betGoalCard" role="button" tabindex="0" aria-label="前往手機綁定以開啟押注路徑">
+                  <div class="goal-head">
+                    <div class="goal-name bet">當月押注紅鑽量</div>
+                  </div>
+                  <div class="locked-message"><span class="lock">🔒</span>完成手機綁定後開啟</div>
+                  <div class="goal-value"><span id="betCurrent">0</span><small>/<span id="betTarget">300,000</span></small></div>
+                  <div class="progress-track" aria-label="當月押注目標">
+                    <div class="save-point" id="betKeepMarker"><span id="betKeepPoint">100,000</span></div>
+                    <div class="progress-fill bet" id="betFill"></div>
+                  </div>
+                  <div class="vip-status-foot" id="betGoalText"><span>綁定後可用押注紅鑽量升級或維持 VIP</span></div>
+                  <button class="bet-btn hidden" id="betButton" onclick="openBetTest()">押注</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="settlement-timer" id="topSettlementTimer" aria-label="距離次月1號00:00結算倒數" style="display: flex;">
+            <span class="settlement-icon">⏰</span>
+            <span class="settlement-label">結算倒數</span>
+            <span id="settlementCountdown">26天 14小時 12分 53秒</span>
+          </div>
+        </section>
+
+        <section class="view benefits-view" data-view="benefits">
+          <div class="sub-tabs" aria-label="VIP 特權分類">
+            <button class="sub-tab active" data-vip-section-tab="basic">基本權益</button>
+            <button class="sub-tab" data-vip-section-tab="gift">收贈禮權益</button>
+            <button class="sub-tab" data-vip-section-tab="feature">遊戲權益</button>
+            <button class="sub-tab sv-tab" data-vip-section-tab="sv">♛ SV專屬權益</button>
+          </div>
+
+          <div class="tables">
+            <article class="table-card vip-section active" data-vip-section="basic">
+              <div class="table-head">
+                <h2>基本權益</h2>
+                <span>儲值、押注、保級與發財金</span>
+              </div>
+              <div class="table-scroll" id="basicTable">
+        <table aria-label="VIP 基本權益">
+          <thead><tr><th class="item">項目</th><th class="vip">V0</th><th class="vip">V1</th><th class="vip">V2</th><th class="vip">V3</th><th class="vip">V4</th><th class="vip">V5</th><th class="vip">V6</th><th class="vip">V7</th><th class="sv-head">SV1</th><th class="sv-head">SV2</th><th class="sv-head current-level-cell">SV3</th></tr></thead>
+          <tbody><tr><td class="item">當月儲值</td><td>-</td><td>首儲</td><td>1,000</td><td>3,000</td><td>8,000</td><td>20,000</td><td>40,000</td><td>80,000</td><td class="sv-cell">-</td><td class="sv-cell">-</td><td class="sv-cell current-level-cell">-</td></tr><tr><td class="item">當月押注紅鑽量<br>(需綁定手機開通功能)</td><td>-</td><td>-</td><td>10萬</td><td>30萬</td><td>80萬</td><td>200萬</td><td>400萬</td><td>800萬</td><td class="sv-cell">1,500萬</td><td class="sv-cell">2,200萬</td><td class="sv-cell current-level-cell">3,000萬</td></tr><tr><td class="item">發財金</td><td class="gold">1</td><td class="gold">5</td><td class="gold">10</td><td class="gold">20</td><td class="gold">35</td><td class="gold">50</td><td class="gold">65</td><td class="gold">80</td><td class="sv-cell gold">100</td><td class="sv-cell gold">150</td><td class="sv-cell gold current-level-cell">200</td></tr>
+            <tr>
+              <td class="item">保級期效</td>
+              <td class="permanent ">永久</td>
+              <td class="permanent ">永久</td>
+              <td class="note" colspan="5"><span class="merge-text">次月1號結算清空，當月儲值或投注達標即可維持VIP</span></td>
+              <td class="permanent ">永久</td>
+              <td class="note merged-current" style="--merge-index:2;--merge-width:33.333%;" colspan="3"><span class="merge-highlight"></span><span class="merge-text">次月1號結算清空，當月投注達標即可維持SVIP</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+            </article>
+
+            <article class="table-card vip-section" data-vip-section="gift">
+              <div class="table-head">
+                <h2>收贈禮</h2>
+                <span>榮譽值門檻、收贈禮解鎖與交易費率</span>
+              </div>
+              <div class="table-scroll" id="giftTable">
+        <table aria-label="VIP 收贈禮">
+          <thead><tr><th class="item">項目</th><th class="vip">V0</th><th class="vip">V1</th><th class="vip">V2</th><th class="vip">V3</th><th class="vip">V4</th><th class="vip">V5</th><th class="vip">V6</th><th class="vip">V7</th><th class="sv-head">SV1</th><th class="sv-head">SV2</th><th class="sv-head current-level-cell">SV3</th></tr></thead>
+          <tbody><tr><td class="item">月初榮譽值<br>等級＜50</td><td>-</td><td>-</td><td>1萬</td><td>3萬</td><td>5萬</td><td>20萬</td><td>80萬</td><td>150萬</td><td class="sv-cell">200萬</td><td class="sv-cell">300萬</td><td class="sv-cell current-level-cell">500萬</td></tr><tr><td class="item">月初榮譽值<br>等級＞50</td><td>-</td><td>-</td><td>2萬</td><td>6萬</td><td>10萬</td><td>40萬</td><td>160萬</td><td>300萬</td><td class="sv-cell">400萬</td><td class="sv-cell">600萬</td><td class="sv-cell current-level-cell">1,000萬</td></tr><tr><td class="item">收禮功能</td><td class="locked">-</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="sv-cell locked">綁定開通</td><td class="sv-cell locked">綁定開通</td><td class="sv-cell locked current-level-cell">綁定開通</td></tr><tr><td class="item">贈禮功能</td><td class="locked">-</td><td class="locked">-</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="locked">綁定開通</td><td class="sv-cell locked">綁定開通</td><td class="sv-cell locked">綁定開通</td><td class="sv-cell locked current-level-cell">綁定開通</td></tr><tr><td class="item">手續費</td><td class="percent">-</td><td class="percent">-</td><td class="percent">2.00%</td><td class="percent">2.00%</td><td class="percent">1.50%</td><td class="percent">1.00%</td><td class="percent">0.50%</td><td class="percent">0.30%</td><td class="sv-cell percent">0.10%</td><td class="sv-cell percent">免費</td><td class="sv-cell percent current-level-cell">免費</td></tr><tr><td class="item">對公會長手續費</td><td class="percent">-</td><td class="percent">-</td><td class="percent">1.00%</td><td class="percent">1.00%</td><td class="percent">0.80%</td><td class="percent">0.50%</td><td class="percent">0.20%</td><td class="percent">免費</td><td class="sv-cell percent">免費</td><td class="sv-cell percent">免費</td><td class="sv-cell percent current-level-cell">免費</td></tr></tbody>
+        </table>
+      </div>
+            </article>
+
+            <article class="table-card vip-section" data-vip-section="feature">
+              <div class="table-head">
+                <h2>遊戲功能</h2>
+                <span>區域權限、機台保留與道具功能</span>
+              </div>
+              <div class="table-scroll" id="featureTable">
+        <table aria-label="VIP 遊戲功能">
+          <thead><tr><th class="item">項目</th><th class="vip">V0</th><th class="vip">V1</th><th class="vip">V2</th><th class="vip">V3</th><th class="vip">V4</th><th class="vip">V5</th><th class="vip">V6</th><th class="vip">V7</th><th class="sv-head">SV1</th><th class="sv-head">SV2</th><th class="sv-head current-level-cell">SV3</th></tr></thead>
+          <tbody><tr><td class="item">尊榮區</td><td class="permanent">-</td><td class="permanent">-</td><td class="permanent">V</td><td class="permanent">V</td><td class="permanent">V</td><td class="permanent">V</td><td class="permanent">V</td><td class="permanent">V</td><td class="sv-cell permanent">V</td><td class="sv-cell permanent">V</td><td class="sv-cell permanent current-level-cell">V</td></tr><tr><td class="item">狂歡區</td><td class="permanent">-</td><td class="permanent">-</td><td class="permanent">-</td><td class="permanent">-</td><td class="permanent">-</td><td class="permanent">-</td><td class="permanent">-</td><td class="permanent">-</td><td class="sv-cell permanent">-</td><td class="sv-cell permanent">V</td><td class="sv-cell permanent current-level-cell">V</td></tr><tr><td class="item">機台保留(分鐘)</td><td>-</td><td>-</td><td>60</td><td>180</td><td>360</td><td>540</td><td>720</td><td>800</td><td class="sv-cell">960</td><td class="sv-cell">1,200</td><td class="sv-cell current-level-cell">1,440</td></tr><tr><td class="item">道具交換次數</td><td>-</td><td>-</td><td>3</td><td>5</td><td>8</td><td>9</td><td>10</td><td>15</td><td class="sv-cell">20</td><td class="sv-cell">30</td><td class="sv-cell current-level-cell">50</td></tr><tr><td class="item">保險箱容量</td><td>-</td><td>-</td><td>-</td><td>5,000</td><td>2萬</td><td>5萬</td><td>10萬</td><td>20萬</td><td class="sv-cell">無限制</td><td class="sv-cell">無限制</td><td class="sv-cell current-level-cell">無限制</td></tr></tbody>
+        </table>
+      </div>
+            </article>
+
+            <article class="table-card vip-section" data-vip-section="sv">
+              <div class="table-head">
+                <h2>SV 專屬</h2>
+                <span>SV 等級專屬禮遇與服務</span>
+              </div>
+              <div class="table-scroll">
+                <table aria-label="SV 專屬">
+                  <thead>
+                    <tr>
+                      <th class="item">項目</th>
+                      <th class="sv-head">SV1</th>
+                      <th class="sv-head">SV2</th>
+                      <th class="sv-head">SV3</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="item">每月1號回饋禮</td>
+                      <td class="sv-cell">1,000紅鑽</td>
+                      <td class="sv-cell">2,000紅鑽</td>
+                      <td class="sv-cell">10,000紅鑽</td>
+                    </tr>
+                    <tr>
+                      <td class="item">每月專屬任務</td>
+                      <td class="sv-cell permanent">V</td>
+                      <td class="sv-cell permanent">V</td>
+                      <td class="sv-cell permanent">V</td>
+                    </tr>
+                    <tr>
+                      <td class="item">生日禮金</td>
+                      <td class="sv-cell permanent">V</td>
+                      <td class="sv-cell permanent">V</td>
+                      <td class="sv-cell permanent">V</td>
+                    </tr>
+                    <tr>
+                      <td class="item">專屬VIP客服</td>
+                      <td class="sv-cell permanent">V</td>
+                      <td class="sv-cell permanent">V</td>
+                      <td class="sv-cell permanent">V</td>
+                    </tr>
+                    <tr>
+                      <td class="item">VIP暱號/頭框/介面</td>
+                      <td class="sv-cell permanent">V</td>
+                      <td class="sv-cell permanent">V</td>
+                      <td class="sv-cell permanent">V</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+        </section>
+
+        <section class="view binding-view" data-view="binding">
+          <div class="binding-card">
+            <div class="binding-icon">📱</div>
+            <h2>手機綁定</h2>
+            <p>完成手機綁定後，將開啟當月押注紅鑽量路徑，可用押注進度升級或維持 VIP。</p>
+            <div class="binding-form">
+              <input value="0912-345-678" aria-label="手機號碼">
+              <input value="168888" aria-label="驗證碼">
+            </div>
+            <div class="binding-actions">
+              <button class="ghost-btn" onclick="setTab(&#39;vip&#39;)">返回</button>
+              <button class="primary-btn" id="completeBinding">完成綁定</button>
+            </div>
+            <div class="bind-toast" id="bindToast">綁定完成，押注路徑已開啟</div>
+          </div>
+        </section>
+
+        <section class="view recharge-view" data-view="recharge">
+          <div class="binding-card">
+            <div class="binding-icon">💎</div>
+            <h2>紅鑽儲值</h2>
+            <p>選擇儲值方案，完成後將累積當月儲值金額，可用於 VIP 升級與保級。</p>
+            <div class="package-grid">
+              <button class="package" onclick="testRecharge(100)">100 紅鑽<small>可維持目前 VIP</small></button>
+              <button class="package" onclick="testRecharge(500)">500 紅鑽<small>快速累積</small></button>
+              <button class="package" onclick="testRecharge(1000)">1,000 紅鑽<small>升級推薦</small></button>
+            </div>
+            <div class="binding-actions">
+              <button class="ghost-btn" onclick="setTab(&#39;vip&#39;)">返回</button>
+              <button class="primary-btn" onclick="promoteOnce()">一鍵晉升</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view recharge-view" data-view="betTest">
+          <div class="binding-card">
+            <div class="binding-icon">🎯</div>
+            <h2>押注測試</h2>
+            <p>選擇押注紅鑽量，完成後會累積當月押注紅鑽量，可用於 VIP 升級或保級。</p>
+            <div class="package-grid">
+              <button class="package" onclick="testBetAmount(100000)">100,000 紅鑽<small>小額測試</small></button>
+              <button class="package" onclick="testBetAmount(500000)">500,000 紅鑽<small>快速累積</small></button>
+              <button class="package" onclick="testBetAmount(1000000)">1,000,000 紅鑽<small>升級推薦</small></button>
+            </div>
+            <div class="binding-actions">
+              <button class="ghost-btn" onclick="setTab(&#39;vip&#39;)">返回</button>
+              <button class="primary-btn" onclick="testBetToNext()">押到下一階</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view="task">
+          <div class="task-page">
+            <div class="task-countdown">⏰ 活動倒數：<span data-countdown-full="">26日 14:12:53</span></div>
+
+            <div class="task-hero">
+              <div class="coupon">
+                <div class="coupon-face">👨‍💼</div>
+                <div class="coupon-text">優惠券<br>9折</div>
+              </div>
+              <div class="hero-title">天天儲值<br>送好禮</div>
+              <div class="hero-prizes">🐈‍⬛ 🎁 🪽</div>
+            </div>
+
+            <div class="task-info">
+              <div>
+                <div class="task-info-title">活動時間 <b>2026-05-01 00:00 - 2026-05-08 00:00</b></div>
+                <div class="task-info-copy">
+                  指定儲值，大廳上方【儲值→紅鑽】頁籤<br>
+                  送黃金軍船材料、馬上發財加速卡、超值選購優惠券。
+                </div>
+              </div>
+              <button class="claim-btn">一鍵領取</button>
+            </div>
+
+            <div class="task-card">
+              <div class="task-ribbon">累積儲值</div>
+              <div>
+                <div class="task-name">【每日】上方【儲值→紅鑽】頁籤<br>內累積儲值滿 150 元</div>
+                <div class="task-progress">
+                  <div class="task-progress-fill"></div>
+                  <span>0 / 150</span>
+                </div>
+              </div>
+              <div class="task-rewards">
+                <div class="reward-item"><div class="reward-icon">💎</div>10</div>
+                <div class="reward-item"><div class="reward-icon">🧪</div>5</div>
+              </div>
+              <button class="go-btn" onclick="setTab(&#39;recharge&#39;)">前 往</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view="rebate">
+          <div class="rebate-page rebate-center" data-rebate-theme="purple">
+            <div class="rebate-orb"></div>
+            <div class="rebate-center-body">
+              <section class="rebate-progress-card">
+                <div class="rebate-main-top">
+                  <div class="rebate-card-title">
+                    <span class="rocket">↗</span>
+                    今日紅鑽回饋
+                    <b id="rebateCurrentRate">3.0%</b>
+                  </div>
+                  <div class="rebate-event-countdown" aria-label="活動倒數">
+                    <span class="settlement-icon">⏰</span>
+                    <span>回饋重置</span>
+                    <span data-rebate-reset-countdown="">08:43:20</span>
+                  </div>
+                </div>
+
+                <div class="rebate-ladder-panel">
+                  <div class="rebate-ladder-title">累積<br>押注</div>
+                  <div class="rebate-reward-bubbles" id="rebateRewardBubbles"></div>
+                  <div class="rebate-track-wrap">
+                    <div class="rebate-track-line">
+                      <div class="rebate-track-fill" id="rebateTrackFill"></div>
+                    </div>
+                    <div class="rebate-milestones" id="rebateMilestones"></div>
+                  </div>
+                </div>
+
+                <div class="rebate-total-panel">
+                  <div class="rebate-total-line">
+                    已累積押注紅鑽量：
+                    <input class="rebate-total-input" id="rebateWagerInput" type="text" inputmode="numeric" value="100,999" aria-label="已累積押注紅鑽量">
+                  </div>
+                  <p class="rebate-next-hint" id="rebateNextHint">在押注 199,001 紅鑽，回饋升至 3.1%</p>
+                </div>
+              </section>
+
+              <aside class="rebate-upgrade-card">
+                <div class="rebate-diamond-result">
+                  <button class="rebate-info-btn" type="button" id="rebateInfoBtn" aria-label="查看獎勵公式">i</button>
+                  <div class="rebate-tip" id="rebateTip">獎勵公式：已累積押注量 x 當前最高回饋%數</div>
+                  <span>今日回饋紅鑽</span>
+                  <strong><i class="red-diamond"></i><b id="rebateEarned">303.00</b></strong>
+                </div>
+
+                <div class="rebate-level-compare">
+                  <button class="rebate-level-badge current" type="button" id="rebateCurrentTier">V3</button>
+                  <div class="rebate-arrow-flow"><span>›</span><span>›</span><span>›</span></div>
+                  <div class="rebate-level-badge next" id="rebateNextTier">SV3</div>
+                </div>
+
+                <div class="rebate-current-picker" id="rebateCurrentPicker" aria-label="選擇當下 VIP 等級">
+                  <button type="button" data-current-rebate-tier="V3" class="active">V3</button>
+                  <button type="button" data-current-rebate-tier="V4">V4</button>
+                  <button type="button" data-current-rebate-tier="V5">V5</button>
+                  <button type="button" data-current-rebate-tier="V6">V6</button>
+                  <button type="button" data-current-rebate-tier="V7">V7</button>
+                  <button type="button" data-current-rebate-tier="SV1">SV1</button>
+                  <button type="button" data-current-rebate-tier="SV2">SV2</button>
+                  <button type="button" data-current-rebate-tier="SV3">SV3</button>
+                </div>
+
+                <div class="rebate-compare-box" id="rebateCompareBox">
+                  升至 <b>SV3</b> 後，同押注量約多拿 <b>40.40</b> 紅鑽
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const copy = {
+      vip: ["VIP狀態", "查看目前等級、升級進度與保級門檻"],
+      benefits: ["VIP權益", "查看基本權益、收贈禮權益、遊戲權益與SV專屬權益"],
+      binding: ["手機綁定", "完成綁定後開啟押注紅鑽量路徑"],
+      recharge: ["紅鑽儲值", "完成儲值後累積當月儲值金額"],
+      betTest: ["押注測試", "選擇押注紅鑽量，測試 VIP 押注進度"],
+      task: ["專屬任務", "完成限時任務，累積獎勵與榮譽進度"],
+      rebate: ["押注回饋", "累積指定押注量，依最高達成級距計算回饋"]
+    };
+
+    const vipThresholds = {
+      1: 30,
+      2: 1000,
+      3: 3000,
+      4: 8000,
+      5: 20000,
+      6: 40000,
+      7: 80000
+    };
+
+    const betThresholds = {
+      2: 100000,
+      3: 300000,
+      4: 800000,
+      5: 2000000,
+      6: 4000000,
+      7: 8000000,
+      SV1: 15000000,
+      SV2: 22000000,
+      SV3: 30000000
+    };
+
+    const maxRechargeVipLevel = 7;
+    const REBATE_CYCLE_MS = (8 * 24 + 23) * 60 * 60 * 1000;
+    const rebateCycleStartedAt = Date.now();
+
+    let vipState = {
+      current: 0,
+      next: 1,
+      recharge: 0,
+      bet: 0,
+      sv: 0
+    };
+
+    function formatNumber(value) {
+      return Number(value).toLocaleString("en-US");
+    }
+
+    function getNextThreshold() {
+      if (vipState.current >= maxRechargeVipLevel) return null;
+      return vipThresholds[vipState.next] || vipThresholds[7];
+    }
+
+    function getKeepThreshold() {
+      if (vipState.current < 2) return null;
+      return vipThresholds[vipState.current] || vipThresholds[7];
+    }
+
+    function syncVipStatus() {
+      const keep = getKeepThreshold();
+      const target = getNextThreshold();
+      const keepGap = keep === null ? 0 : Math.max(0, keep - vipState.recharge);
+      const rechargeMaxed = vipState.current >= maxRechargeVipLevel;
+      const progressTarget = target || keep;
+      const progress = progressTarget ? Math.max(0, Math.min(100, (vipState.recharge / progressTarget) * 100)) : 0;
+      const keepPosition = keep === null || !progressTarget ? 0 : Math.max(0, Math.min(100, (keep / progressTarget) * 100));
+
+      document.getElementById("currentVipPrefix").textContent = vipState.sv ? "" : "VIP";
+      document.getElementById("currentVipNumber").textContent = vipState.sv ? `SV${vipState.sv}` : vipState.current;
+      document.getElementById("nextVipPrefix").textContent = vipState.sv ? "" : "VIP";
+      if (target) {
+        document.getElementById("nextVipNumber").textContent = vipState.next;
+      } else if (vipState.sv === 0) {
+        document.getElementById("nextVipPrefix").textContent = "";
+        document.getElementById("nextVipNumber").textContent = "SV1";
+      } else if (vipState.sv < 3) {
+        document.getElementById("nextVipNumber").textContent = `SV${vipState.sv + 1}`;
+      } else {
+        document.getElementById("nextVipNumber").textContent = "MAX";
+      }
+      document.getElementById("rechargeCurrent").textContent = formatNumber(vipState.recharge);
+      document.getElementById("rechargeTarget").textContent = target ? formatNumber(target) : "MAX";
+      document.getElementById("rechargeKeepPoint").textContent = keep === null ? "" : formatNumber(keep);
+      document.getElementById("rechargeFill").style.width = `${progress}%`;
+      document.querySelector(".goal-card .save-point").style.left = `${keepPosition}%`;
+      document.getElementById("rechargeGoalCard").classList.toggle("hidden", rechargeMaxed);
+      document.getElementById("monthlyGiftCard").classList.toggle("show", rechargeMaxed);
+      document.getElementById("betGoalCard").classList.toggle("bet-only", rechargeMaxed);
+      document.getElementById("rechargeKeepMarker").classList.toggle("hidden", rechargeMaxed || keep === null);
+      document.getElementById("rechargeButton").classList.toggle("hidden", rechargeMaxed);
+      document.getElementById("rechargeHint").innerHTML = rechargeMaxed
+        ? ``
+        : vipState.current === 0
+          ? `&#20877;&#20786;&#20540;<b>${formatNumber(Math.max(0, (target || 0) - vipState.recharge))}</b>&#32005;&#37978;&#65292;&#21487;&#21319;&#32026;VIP1`
+          : keep === null
+            ? `&#20877;&#20786;&#20540;<b>${formatNumber(Math.max(0, (target || 0) - vipState.recharge))}</b>&#32005;&#37978;&#65292;&#21487;&#21319;&#32026;VIP${vipState.next}`
+            : keepGap > 0
+              ? `&#20877;&#20786;&#20540;<b>${formatNumber(keepGap)}</b>&#65292;&#19979;&#20491;&#26376;&#21487;&#32173;&#25345;VIP${vipState.current}`
+              : `&#24050;&#36948;&#20445;&#32026;&#38272;&#27323;&#65292;&#19979;&#20491;&#26376;&#21487;&#32173;&#25345;VIP${vipState.current}`;
+
+      syncBetStatus();
+      syncMonthlyGift();
+    }
+
+    function syncMonthlyGift() {
+      const rewardMap = { 0: "1,000", 1: "1,000", 2: "2,000", 3: "10,000" };
+      const reward = rewardMap[vipState.sv] || "1,000";
+      const desc = vipState.sv > 0
+        ? `目前為<b>SV${vipState.sv}</b>，每月1號可獲得高額回饋禮<b>${reward}紅鑽</b>。`
+        : `請透過押注晉升<b>SV1</b>等級，每月1號可獲得高額回饋禮<b>1,000紅鑽</b>。`;
+      document.getElementById("monthlyGiftDesc").innerHTML = desc;
+      document.querySelector("#monthlyGiftReward .gift-reward-count").textContent = vipState.sv > 0 ? reward : `x${reward}`;
+    }
+
+    function getBetKeepThreshold() {
+      if (vipState.sv > 0) return betThresholds[`SV${vipState.sv}`];
+      if (vipState.current < 2) return null;
+      return betThresholds[vipState.current] || betThresholds[7];
+    }
+
+    function getBetTargetThreshold() {
+      if (vipState.current === 0) return null;
+      if (vipState.current < 7) return betThresholds[vipState.next] || betThresholds[7];
+      if (vipState.sv === 0) return betThresholds.SV1;
+      if (vipState.sv === 1) return betThresholds.SV2;
+      if (vipState.sv === 2) return betThresholds.SV3;
+      return null;
+    }
+
+    function syncBetStatus() {
+      const keep = getBetKeepThreshold();
+      const target = getBetTargetThreshold();
+      const betCard = document.getElementById("betGoalCard");
+      const betName = document.querySelector("#betGoalCard .goal-name");
+      const lockedMessage = document.querySelector("#betGoalCard .locked-message");
+      betCard.classList.toggle("v0-reward", vipState.current === 0);
+
+      if (vipState.current === 0) {
+        betName.innerHTML = "&#25163;&#27231;&#32129;&#23450;&#29518;&#21237;";
+        lockedMessage.innerHTML = phoneBound
+          ? `<span class="lock">&#9670;</span>&#24050;&#23436;&#25104;&#25163;&#27231;&#32129;&#23450;&#65292;10&#32005;&#37978;&#24050;&#38936;&#21462;`
+          : `<span class="lock">&#9670;</span>&#31435;&#21363;&#23436;&#25104;&#25163;&#27231;&#32129;&#23450;&#65292;&#38936;&#21462;10&#32005;&#37978;`;
+        document.getElementById("betGoalText").innerHTML = ``;
+        document.getElementById("betButton").textContent = "前往";
+        document.getElementById("betButton").classList.toggle("hidden", phoneBound);
+        document.getElementById("betKeepMarker").classList.add("hidden");
+        document.getElementById("betFill").style.width = "0%";
+        return;
+      }
+
+      betName.innerHTML = "&#30070;&#26376;&#25276;&#27880;&#32005;&#37978;&#37327;";
+      lockedMessage.innerHTML = `<span class="lock">&#128274;</span>&#23436;&#25104;&#25163;&#27231;&#32129;&#23450;&#24460;&#38283;&#21855;`;
+      document.getElementById("betButton").textContent = "押注";
+      const targetForProgress = target || keep || 1;
+      const progress = Math.max(0, Math.min(100, (vipState.bet / targetForProgress) * 100));
+      const keepPosition = keep === null ? 0 : Math.max(0, Math.min(100, (keep / targetForProgress) * 100));
+      const keepGap = keep === null ? 0 : Math.max(0, keep - vipState.bet);
+
+      document.getElementById("betCurrent").textContent = formatNumber(vipState.bet);
+      document.getElementById("betTarget").textContent = target ? formatNumber(target) : "MAX";
+      document.getElementById("betKeepPoint").textContent = keep === null ? "" : formatNumber(keep);
+      document.getElementById("betFill").style.width = phoneBound ? `${progress}%` : "0%";
+      document.getElementById("betKeepMarker").style.left = `${keepPosition}%`;
+
+      if (phoneBound) {
+        document.getElementById("betButton").classList.toggle("hidden", !target);
+        document.getElementById("betKeepMarker").classList.toggle("hidden", !target || keep === null);
+        document.getElementById("betGoalText").innerHTML = keep === null
+          ? `<span>&#25276;&#27880;&#32005;&#37978;&#37327;&#36948;<b>${formatNumber(target)}</b>&#65292;&#21487;&#21319;&#32026;VIP${vipState.next}</span>`
+          : keepGap > 0
+            ? `<span>&#20877;&#25276;&#27880; <b>${formatNumber(keepGap)}</b> &#32005;&#37978;&#65292;&#19979;&#20491;&#26376;&#21487;&#32173;&#25345;VIP${vipState.current}</span>`
+            : target
+              ? `<span>&#24050;&#36948;&#25276;&#27880;&#20445;&#32026;&#38272;&#27323;&#65292;&#19979;&#20491;&#26376;&#21487;&#32173;&#25345;${vipState.sv ? `SV${vipState.sv}` : `VIP${vipState.current}`}</span>`
+              : `<span>&#24050;&#25104;&#28858;&#38914;&#32026;&#26371;&#21729;</span>`;
+      } else {
+        document.getElementById("betButton").textContent = "前往";
+        document.getElementById("betButton").classList.remove("hidden");
+      }
+    }
+
+    function testRecharge(amount) {
+      vipState.recharge += amount;
+      while (vipState.current < maxRechargeVipLevel && vipState.recharge >= getNextThreshold()) {
+        vipState.current = vipState.next;
+        vipState.next = Math.min(maxRechargeVipLevel, vipState.current + 1);
+      }
+      highlightedLevel = `V${vipState.current}`;
+      syncVipStatus();
+      renderLevelPage();
+      setTab("vip");
+    }
+
+    function promoteOnce() {
+      const target = getNextThreshold();
+      if (!target) {
+        syncVipStatus();
+        setTab("vip");
+        return;
+      }
+      const needed = Math.max(0, target - vipState.recharge);
+      testRecharge(needed);
+    }
+
+    function getNextBetLevel() {
+      if (vipState.current < 7) return vipState.next;
+      if (vipState.current === 7 && vipState.sv === 0) return "SV1";
+      if (vipState.sv === 1) return "SV2";
+      if (vipState.sv === 2) return "SV3";
+      return null;
+    }
+
+    function openBetTest() {
+      if (!phoneBound) {
+        setTab("binding");
+        return;
+      }
+      setTab("betTest");
+    }
+
+    function applyBetProgress(target) {
+      const nextBetLevel = getNextBetLevel();
+      if (nextBetLevel && target && vipState.bet >= target) {
+        if (nextBetLevel === "SV1") {
+          highlightedLevel = "SV1";
+          vipState.current = 7;
+          vipState.sv = 1;
+        } else if (nextBetLevel === "SV2") {
+          highlightedLevel = "SV2";
+          vipState.sv = 2;
+        } else if (nextBetLevel === "SV3") {
+          highlightedLevel = "SV3";
+          vipState.sv = 3;
+        } else {
+          vipState.current = nextBetLevel;
+          vipState.next = Math.min(maxRechargeVipLevel, vipState.current + 1);
+          highlightedLevel = `V${vipState.current}`;
+        }
+      }
+    }
+
+    function testBetAmount(amount) {
+      if (!phoneBound) {
+        setTab("binding");
+        return;
+      }
+      const target = getBetTargetThreshold();
+      if (!target) {
+        syncVipStatus();
+        setTab("vip");
+        return;
+      }
+      vipState.bet += amount;
+      applyBetProgress(target);
+
+      syncVipStatus();
+      renderLevelPage();
+      setTab("vip");
+    }
+
+    function testBetToNext() {
+      if (!phoneBound) {
+        setTab("binding");
+        return;
+      }
+      const target = getBetTargetThreshold();
+      if (!target) {
+        syncVipStatus();
+        setTab("vip");
+        return;
+      }
+      testBetAmount(Math.max(0, target - vipState.bet) || target);
+    }
+
+    function testBet() {
+      testBetToNext();
+    }
+
+    function jumpToCurrentBenefit() {
+      jumpToBenefitLevel(vipState.sv ? `SV${vipState.sv}` : `V${vipState.current}`);
+    }
+
+    function setTab(next) {
+      document.querySelectorAll("[data-tab]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.tab === next);
+      });
+      document.querySelectorAll("[data-view]").forEach((view) => {
+        view.classList.toggle("active", view.dataset.view === next);
+      });
+      document.getElementById("pageTitle").textContent = copy[next][0];
+      document.getElementById("pageSub").textContent = copy[next][1];
+      document.getElementById("topSettlementTimer").style.display = next === "rebate" ? "none" : "flex";
+      document.getElementById("rebateTopTierTabs").classList.toggle("show", next === "rebate");
+    }
+
+    let phoneBound = false;
+
+    function openBindingIfLocked() {
+      if (phoneBound) return;
+      setTab("binding");
+    }
+
+    function completeBindingFlow() {
+      phoneBound = true;
+      document.getElementById("bindToast").classList.add("show");
+      setTimeout(() => {
+        const card = document.getElementById("betGoalCard");
+        card.classList.remove("locked");
+        card.classList.add("unlocked");
+        card.removeAttribute("role");
+        card.removeAttribute("tabindex");
+        card.setAttribute("aria-label", "當月押注紅鑽量已開啟");
+        syncBetStatus();
+        setTab("vip");
+      }, 700);
+    }
+
+    document.getElementById("betGoalCard").addEventListener("click", openBindingIfLocked);
+    document.getElementById("betGoalCard").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openBindingIfLocked();
+      }
+    });
+    document.getElementById("completeBinding").addEventListener("click", completeBindingFlow);
+
+    document.querySelectorAll("[data-tab]").forEach((button) => {
+      button.addEventListener("click", () => setTab(button.dataset.tab));
+    });
+
+    function setVipSection(next) {
+      document.querySelectorAll("[data-vip-section-tab]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.vipSectionTab === next);
+      });
+      document.querySelectorAll("[data-vip-section]").forEach((section) => {
+        section.classList.toggle("active", section.dataset.vipSection === next);
+      });
+    }
+
+    document.querySelectorAll("[data-vip-section-tab]").forEach((button) => {
+      button.addEventListener("click", () => setVipSection(button.dataset.vipSectionTab));
+    });
+
+    const levelPages = [
+      {
+        label: "V0 - SV3",
+        levels: ["V0", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "SV1", "SV2", "SV3"]
+      }
+    ];
+
+    const tableData = {
+      basic: {
+        target: "basicTable",
+        aria: "VIP 基本權益",
+        rows: [
+          { item: "當月儲值", values: { V0: "30", V1: "首儲", V2: "1,000", V3: "3,000", V4: "8,000", V5: "20,000", V6: "40,000", V7: "80,000", SV1: "-", SV2: "-", SV3: "-" } },
+          { item: "當月押注紅鑽量<br>(需綁定手機開通功能)", values: { V0: "-", V1: "-", V2: "10萬", V3: "30萬", V4: "80萬", V5: "200萬", V6: "400萬", V7: "800萬", SV1: "1,500萬", SV2: "2,200萬", SV3: "3,000萬" } },
+          { item: "發財金", className: "gold", values: { V0: "1", V1: "5", V2: "10", V3: "20", V4: "35", V5: "50", V6: "65", V7: "80", SV1: "100", SV2: "150", SV3: "200" } },
+          { item: "保級期效", values: { V0: "永久", V1: "永久", V2: "次月1號結算清空，當月儲值或投注達標即可維持VIP", V3: "次月1號結算清空，當月儲值或投注達標即可維持VIP", V4: "次月1號結算清空，當月儲值或投注達標即可維持VIP", V5: "次月1號結算清空，當月儲值或投注達標即可維持VIP", V6: "次月1號結算清空，當月儲值或投注達標即可維持VIP", V7: "永久", SV1: "次月1號結算清空，當月投注達標即可維持SVIP", SV2: "次月1號結算清空，當月投注達標即可維持SVIP", SV3: "次月1號結算清空，當月投注達標即可維持SVIP" }, mergeNote: true }
+        ]
+      },
+      gift: {
+        target: "giftTable",
+        aria: "VIP 收贈禮",
+        rows: [
+          { item: "月初榮譽值<br>等級＜50", values: { V0: "-", V1: "-", V2: "1萬", V3: "3萬", V4: "5萬", V5: "20萬", V6: "80萬", V7: "150萬", SV1: "200萬", SV2: "300萬", SV3: "500萬" } },
+          { item: "月初榮譽值<br>等級＞50", values: { V0: "-", V1: "-", V2: "2萬", V3: "6萬", V4: "10萬", V5: "40萬", V6: "160萬", V7: "300萬", SV1: "400萬", SV2: "600萬", SV3: "1,000萬" } },
+          { item: "收禮功能", className: "locked", values: { V0: "-", V1: "綁定開通", V2: "綁定開通", V3: "綁定開通", V4: "綁定開通", V5: "綁定開通", V6: "綁定開通", V7: "綁定開通", SV1: "綁定開通", SV2: "綁定開通", SV3: "綁定開通" } },
+          { item: "贈禮功能", className: "locked", values: { V0: "-", V1: "-", V2: "綁定開通", V3: "綁定開通", V4: "綁定開通", V5: "綁定開通", V6: "綁定開通", V7: "綁定開通", SV1: "綁定開通", SV2: "綁定開通", SV3: "綁定開通" } },
+          { item: "手續費", className: "percent", values: { V0: "-", V1: "-", V2: "2.00%", V3: "2.00%", V4: "1.50%", V5: "1.00%", V6: "0.50%", V7: "0.30%", SV1: "0.10%", SV2: "免費", SV3: "免費" } },
+          { item: "對公會長手續費", className: "percent", values: { V0: "-", V1: "-", V2: "1.00%", V3: "1.00%", V4: "0.80%", V5: "0.50%", V6: "0.20%", V7: "免費", SV1: "免費", SV2: "免費", SV3: "免費" } }
+        ]
+      },
+      feature: {
+        target: "featureTable",
+        aria: "VIP 遊戲功能",
+        rows: [
+          { item: "尊榮區", className: "permanent", values: { V0: "-", V1: "-", V2: "V", V3: "V", V4: "V", V5: "V", V6: "V", V7: "V", SV1: "V", SV2: "V", SV3: "V" } },
+          { item: "狂歡區", className: "permanent", values: { V0: "-", V1: "-", V2: "-", V3: "-", V4: "-", V5: "-", V6: "-", V7: "-", SV1: "-", SV2: "V", SV3: "V" } },
+          { item: "機台保留(分鐘)", values: { V0: "-", V1: "-", V2: "60", V3: "180", V4: "360", V5: "540", V6: "720", V7: "800", SV1: "960", SV2: "1,200", SV3: "1,440" } },
+          { item: "道具交換次數", values: { V0: "-", V1: "-", V2: "3", V3: "5", V4: "8", V5: "9", V6: "10", V7: "15", SV1: "20", SV2: "30", SV3: "50" } },
+          { item: "保險箱容量", values: { V0: "-", V1: "-", V2: "-", V3: "5,000", V4: "2萬", V5: "5萬", V6: "10萬", V7: "20萬", SV1: "無限制", SV2: "無限制", SV3: "無限制" } }
+        ]
+      }
+    };
+
+    let levelPage = 0;
+    let highlightedLevel = "V0";
+
+    function cellClass(level, row) {
+      const classes = [];
+      if (level.startsWith("SV")) classes.push("sv-cell");
+      if (row.className) classes.push(row.className);
+      if (level === highlightedLevel) classes.push("current-level-cell");
+      return classes.length ? ` class="${classes.join(" ")}"` : "";
+    }
+
+    function renderTable(config) {
+      const levels = levelPages[levelPage].levels;
+      const headers = levels.map((level) => {
+        const classes = [level.startsWith("SV") ? "sv-head" : "vip"];
+        if (level === highlightedLevel) classes.push("current-level-cell");
+        return `<th class="${classes.join(" ")}">${level}</th>`;
+      }).join("");
+      const rows = config.rows.map((row) => {
+        if (row.mergeNote) {
+          const vipMergeLevels = ["V2", "V3", "V4", "V5", "V6"];
+          const svMergeLevels = ["SV1", "SV2", "SV3"];
+          const vipMergeIndex = vipMergeLevels.indexOf(highlightedLevel);
+          const svMergeIndex = svMergeLevels.indexOf(highlightedLevel);
+          const vipMergeClass = vipMergeIndex >= 0 ? " merged-current" : "";
+          const svMergeClass = svMergeIndex >= 0 ? " merged-current" : "";
+          const vipMergeStyle = vipMergeIndex >= 0 ? ` style="--merge-index:${vipMergeIndex};--merge-width:20%;"` : "";
+          const svMergeStyle = svMergeIndex >= 0 ? ` style="--merge-index:${svMergeIndex};--merge-width:33.333%;"` : "";
+          return `
+            <tr>
+              <td class="item">${row.item}</td>
+              <td class="permanent ${highlightedLevel === "V0" ? "current-level-cell" : ""}">永久</td>
+              <td class="permanent ${highlightedLevel === "V1" ? "current-level-cell" : ""}">永久</td>
+              <td class="note${vipMergeClass}"${vipMergeStyle} colspan="5">${vipMergeIndex >= 0 ? '<span class="merge-highlight"></span>' : ''}<span class="merge-text">${row.values.V2}</span></td>
+              <td class="permanent ${highlightedLevel === "V7" ? "current-level-cell" : ""}">永久</td>
+              <td class="note${svMergeClass}"${svMergeStyle} colspan="3">${svMergeIndex >= 0 ? '<span class="merge-highlight"></span>' : ''}<span class="merge-text">${row.values.SV1}</span></td>
+            </tr>
+          `;
+        }
+        const cells = levels.map((level) => `<td${cellClass(level, row)}>${row.values[level] ?? "-"}</td>`).join("");
+        return `<tr><td class="item">${row.item}</td>${cells}</tr>`;
+      }).join("");
+
+      document.getElementById(config.target).innerHTML = `
+        <table aria-label="${config.aria}">
+          <thead><tr><th class="item">項目</th>${headers}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function renderLevelPage() {
+      renderTable(tableData.basic);
+      renderTable(tableData.gift);
+      renderTable(tableData.feature);
+    }
+
+    renderLevelPage();
+    syncVipStatus();
+
+    function enableDragScroll(scroller) {
+      let isDown = false;
+      let startX = 0;
+      let scrollLeft = 0;
+
+      scroller.addEventListener("pointerdown", (event) => {
+        isDown = true;
+        startX = event.clientX;
+        scrollLeft = scroller.scrollLeft;
+        scroller.classList.add("dragging");
+        scroller.setPointerCapture(event.pointerId);
+      });
+
+      scroller.addEventListener("pointermove", (event) => {
+        if (!isDown) return;
+        scroller.scrollLeft = scrollLeft - (event.clientX - startX);
+      });
+
+      function endDrag(event) {
+        if (!isDown) return;
+        isDown = false;
+        scroller.classList.remove("dragging");
+        if (scroller.hasPointerCapture(event.pointerId)) {
+          scroller.releasePointerCapture(event.pointerId);
+        }
+      }
+
+      scroller.addEventListener("pointerup", endDrag);
+      scroller.addEventListener("pointercancel", endDrag);
+      scroller.addEventListener("pointerleave", () => {
+        isDown = false;
+        scroller.classList.remove("dragging");
+      });
+    }
+
+    document.querySelectorAll(".table-scroll").forEach(enableDragScroll);
+
+    function jumpToBenefitLevel(level) {
+      highlightedLevel = level;
+      setTab("benefits");
+      renderLevelPage();
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".table-scroll").forEach((scroller) => {
+          const levelIndex = levelPages[0].levels.indexOf(level);
+          scroller.scrollLeft = Math.max(0, levelIndex - 1) * 120;
+        });
+      });
+    }
+
+    const POINT_TO_DIAMOND_RATIO = 10;
+
+    const rebateTierData = {
+      V3: { label: "V3", uiBaseRate: 1.1, next: "V4", theme: "gold" },
+      V4: { label: "V4", uiBaseRate: 1.2, next: "V5", theme: "gold" },
+      V5: { label: "V5", uiBaseRate: 1.3, next: "V6", theme: "gold" },
+      V6: { label: "V6", uiBaseRate: 1.4, next: "V7", theme: "gold" },
+      V7: { label: "V7", uiBaseRate: 1.5, next: "SV1", theme: "gold" },
+      SV1: { label: "SV1", uiBaseRate: 2.2, next: "SV2", theme: "purple" },
+      SV2: { label: "SV2", uiBaseRate: 2.6, next: "SV3", theme: "purple" },
+      SV3: { label: "SV3", uiBaseRate: 3.0, next: null, theme: "purple" }
+    };
+
+    const rebateMilestones = [
+      { threshold: 5000, addRate: 0, label: "5K" },
+      { threshold: 10000, addRate: 0.1, label: "10K" },
+      { threshold: 30000, addRate: 0.2, label: "30K" },
+      { threshold: 50000, addRate: 0.3, label: "50K" },
+      { threshold: 100000, addRate: 0.4, label: "100K" },
+      { threshold: 300000, addRate: 0.5, label: "300K" },
+      { threshold: 500000, addRate: 0.7, label: "500K" },
+      { threshold: 1000000, addRate: 1.0, label: "1M" }
+    ];
+    const rebateTierOrder = Object.keys(rebateTierData);
+
+    let playerCurrentRebateTier = "V3";
+    let rebateTargetTier = "SV3";
+    let rebateTodayWagering = 100999;
+
+    function formatDecimal(value) {
+      return Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getRebateReachedIndex() {
+      let reached = -1;
+      rebateMilestones.forEach((item, index) => {
+        if (rebateTodayWagering >= item.threshold) reached = index;
+      });
+      return reached;
+    }
+
+    function getRebateVisualPercent(reachedIndex) {
+      if (rebateTodayWagering <= 0) return 0;
+      const stepWeight = 100 / (rebateMilestones.length - 1);
+      const base = reachedIndex === -1 ? 0 : reachedIndex * stepWeight;
+      if (reachedIndex === rebateMilestones.length - 1) return 100;
+      const currentMilestone = reachedIndex === -1 ? { threshold: 0 } : rebateMilestones[reachedIndex];
+      const nextMilestone = rebateMilestones[reachedIndex + 1];
+      const segmentRatio = (rebateTodayWagering - currentMilestone.threshold) / (nextMilestone.threshold - currentMilestone.threshold);
+      return Math.max(0, Math.min(base + segmentRatio * stepWeight, 100));
+    }
+
+    function renderRebateCenter() {
+      const current = rebateTierData[playerCurrentRebateTier];
+      const target = rebateTierData[rebateTargetTier] || current;
+      const reachedIndex = getRebateReachedIndex();
+      const dailyBonusRate = reachedIndex >= 0 ? rebateMilestones[reachedIndex].addRate : 0;
+      const currentTotalRate = Number((current.uiBaseRate + dailyBonusRate).toFixed(1));
+      const earnedRaw = (rebateTodayWagering * (currentTotalRate / 100)) / POINT_TO_DIAMOND_RATIO;
+      const earnedDiamonds = rebateTodayWagering > 0 ? Math.max(earnedRaw, 1) : 0;
+      const targetTotalRate = Number((target.uiBaseRate + dailyBonusRate).toFixed(1));
+      const targetRaw = (rebateTodayWagering * (targetTotalRate / 100)) / POINT_TO_DIAMOND_RATIO;
+      const targetDiamonds = rebateTodayWagering > 0 ? Math.max(targetRaw, 1) : 0;
+      const diamondDiff = Math.max(0, targetDiamonds - earnedDiamonds);
+      const displayTier = target;
+      const displayTotalRate = targetTotalRate;
+      const displayDiamonds = targetDiamonds;
+
+      const page = document.querySelector(".rebate-center");
+      if (!page) return;
+      page.dataset.rebateTheme = displayTier.theme;
+      document.getElementById("rebateCurrentRate").textContent = `${displayTotalRate.toFixed(1)}%`;
+      document.getElementById("rebateTrackFill").style.width = `${getRebateVisualPercent(reachedIndex)}%`;
+      document.getElementById("rebateCurrentTier").textContent = current.label;
+      document.getElementById("rebateNextTier").textContent = target.label;
+      document.getElementById("rebateEarned").textContent = formatDecimal(displayDiamonds);
+      const wagerInput = document.getElementById("rebateWagerInput");
+      if (wagerInput && document.activeElement !== wagerInput) {
+        wagerInput.value = formatNumber(rebateTodayWagering);
+      }
+
+      document.getElementById("rebateRewardBubbles").innerHTML = rebateMilestones.map((item, index) => {
+        const active = rebateTodayWagering >= item.threshold;
+        const rate = Number((displayTier.uiBaseRate + item.addRate).toFixed(1));
+        return `
+          <div class="rebate-reward-bubble ${active ? "active" : ""}">
+            <div class="rebate-reward-icon">$</div>
+            <div class="rebate-reward-rate">x${rate}%</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("rebateMilestones").innerHTML = rebateMilestones.map((item) => {
+        const active = rebateTodayWagering >= item.threshold;
+        return `
+          <div class="rebate-milestone ${active ? "active" : ""}">
+            <div class="rebate-dot">${active ? "✓" : ""}</div>
+            <span>${item.label}</span>
+          </div>
+        `;
+      }).join("");
+
+      const nextMilestone = rebateMilestones[reachedIndex + 1];
+      document.getElementById("rebateNextHint").innerHTML = nextMilestone
+        ? `在押注 <b>${formatNumber(Math.max(0, nextMilestone.threshold - rebateTodayWagering))}</b> 紅鑽，回饋升至 <b>${(displayTier.uiBaseRate + nextMilestone.addRate).toFixed(1)}%</b>`
+        : `已達最高押注回饋級距，回饋率 <b>${displayTotalRate.toFixed(1)}%</b>`;
+
+      const currentTierIndex = rebateTierOrder.indexOf(playerCurrentRebateTier);
+      const targetTierIndex = rebateTierOrder.indexOf(rebateTargetTier);
+      document.getElementById("rebateCompareBox").innerHTML = targetTierIndex < currentTierIndex
+        ? `目前等級已高於 <b>${target.label}</b>，已享有更高回饋`
+        : rebateTargetTier === playerCurrentRebateTier
+          ? `目前已是所選回饋等級`
+          : `提升到 <b>${target.label}</b> 可多拿 <b>${formatDecimal(diamondDiff)}</b> 紅鑽`;
+
+      document.querySelectorAll("[data-rebate-tier]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.rebateTier === rebateTargetTier);
+      });
+      document.querySelectorAll("[data-current-rebate-tier]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.currentRebateTier === playerCurrentRebateTier);
+      });
+    }
+
+    function initRebateCenter() {
+      document.querySelectorAll("[data-rebate-tier]").forEach((button) => {
+        button.addEventListener("click", () => {
+          rebateTargetTier = button.dataset.rebateTier;
+          renderRebateCenter();
+        });
+      });
+
+      const currentTierButton = document.getElementById("rebateCurrentTier");
+      const currentPicker = document.getElementById("rebateCurrentPicker");
+      if (currentTierButton && currentPicker) {
+        currentTierButton.addEventListener("click", (event) => {
+          event.stopPropagation();
+          currentPicker.classList.toggle("show");
+        });
+        document.querySelectorAll("[data-current-rebate-tier]").forEach((button) => {
+          button.addEventListener("click", (event) => {
+            event.stopPropagation();
+            playerCurrentRebateTier = button.dataset.currentRebateTier;
+            currentPicker.classList.remove("show");
+            renderRebateCenter();
+          });
+        });
+        document.addEventListener("click", () => currentPicker.classList.remove("show"));
+      }
+
+      const input = document.getElementById("rebateWagerInput");
+      if (input) {
+        input.addEventListener("input", () => {
+          rebateTodayWagering = Number(input.value.replace(/,/g, "").replace(/[^\d]/g, "")) || 0;
+          renderRebateCenter();
+        });
+        input.addEventListener("blur", () => {
+          input.value = formatNumber(rebateTodayWagering);
+        });
+      }
+
+      const infoBtn = document.getElementById("rebateInfoBtn");
+      const tip = document.getElementById("rebateTip");
+      if (infoBtn && tip) {
+        infoBtn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          tip.classList.toggle("show");
+        });
+        document.addEventListener("click", () => tip.classList.remove("show"));
+      }
+
+      renderRebateCenter();
+    }
+
+    function updateSettlementCountdown() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0, 0);
+      const diffMs = Math.max(0, target.getTime() - now.getTime());
+      const totalHours = Math.floor(diffMs / 3600000);
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+      const minutes = Math.floor((diffMs % 3600000) / 60000);
+      const seconds = Math.floor((diffMs % 60000) / 1000);
+      document.getElementById("settlementCountdown").textContent = `${days}天 ${hours}小時 ${minutes}分 ${String(seconds).padStart(2, "0")}秒`;
+      document.querySelectorAll("[data-countdown-short]").forEach((node) => {
+        node.textContent = `${days}天${hours}小時`;
+      });
+      document.querySelectorAll("[data-countdown-full]").forEach((node) => {
+        node.textContent = `${days}日 ${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      });
+      const rebateElapsedMs = (Date.now() - rebateCycleStartedAt) % REBATE_CYCLE_MS;
+      const rebateDiffMs = REBATE_CYCLE_MS - rebateElapsedMs;
+      const rebateTotalHours = Math.ceil(rebateDiffMs / 3600000);
+      const rebateDays = Math.floor(rebateTotalHours / 24);
+      const rebateHours = rebateTotalHours % 24;
+      document.querySelectorAll("[data-rebate-cycle-countdown]").forEach((node) => {
+        node.textContent = `${rebateDays}天${rebateHours}小時`;
+      });
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      const resetDiffMs = Math.max(0, tomorrow.getTime() - now.getTime());
+      const resetHours = Math.floor(resetDiffMs / 3600000);
+      const resetMinutes = Math.floor((resetDiffMs % 3600000) / 60000);
+      const resetSeconds = Math.floor((resetDiffMs % 60000) / 1000);
+      document.querySelectorAll("[data-rebate-reset-countdown]").forEach((node) => {
+        node.textContent = `${String(resetHours).padStart(2, "0")}:${String(resetMinutes).padStart(2, "0")}:${String(resetSeconds).padStart(2, "0")}`;
+      });
+    }
+
+    updateSettlementCountdown();
+    initRebateCenter();
+    setInterval(updateSettlementCountdown, 1000);
+
+  </script>
+
+
+</body></html>
